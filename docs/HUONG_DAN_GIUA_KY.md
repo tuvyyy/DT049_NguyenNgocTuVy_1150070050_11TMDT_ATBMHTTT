@@ -91,9 +91,9 @@ không tự chuyển trạng thái hoặc sửa metric.
   Không dùng ngưỡng này thay cho khoảng 1.605896 của run demo mẫu.
 - **5/5 có phải chính xác 100%?** Không. Vẫn có cảnh báo không khớp nhãn;
   xem Event F1 và Normal FA/h bằng chế độ chi tiết.
-- **DNN ở đâu?** Đã triển khai thí nghiệm bổ sung và lưu trong `backupcuoiki/`.
-  Giữa kỳ chỉ trình diễn GRU. Bài báo Kuchař & Fujdiak (2025) dùng DNN;
-  không gán GRU cho các tác giả, không nói đã tái lập nguyên bản 100%.
+- **GRU liên hệ gì với bài báo tham chiếu?** DT049 phát triển biến thể dự báo
+  tín hiệu trên HAI 21.03. Bài báo Kuchař & Fujdiak (2025) đánh giá phân loại
+  bốn trạng thái trên một bộ dữ liệu robot riêng.
 
 ## Bằng chứng và phần cần kiểm tra lại
 

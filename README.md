@@ -110,10 +110,10 @@ run được chọn; không chỉnh số cho giống mẫu. Metric nghiên cứu
 `results/metrics/final_test_summary.csv` và các CSV liên quan.
 5/5 sự kiện khớp nhãn không có nghĩa tất cả cảnh báo đều đúng.
 
-DNN **đã được triển khai** như thí nghiệm bổ sung có điều chỉnh; hiện được lưu
-ở [`backupcuoiki/`](backupcuoiki/README.md), không trình diễn giữa kỳ.
-Bài báo Kuchař & Fujdiak (2025) dùng DNN, không phải GRU; không gọi phần GRU
-của dự án là tái lập nguyên bản bài báo.
+DT049 dùng GRU để dự báo tín hiệu HAI và đánh giá khả năng phát hiện bất thường
+so với hai baseline Persistence và Ridge. Bài báo Kuchař & Fujdiak (2025)
+là tài liệu nền về phát hiện bất thường trong công nghiệp. Bài báo đánh giá
+phân loại bốn trạng thái trên một bộ dữ liệu robot riêng.
 
 ## Kiểm tra
 

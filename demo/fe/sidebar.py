@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import streamlit as st
-from be.artifacts import REPO_ROOT
 
 
 NAVIGATION = (
@@ -28,12 +27,7 @@ def _select_page(page):
 
 
 def render_sidebar():
-    navigation = list(NAVIGATION)
-    if (REPO_ROOT / "demo/dnn_v2.py").is_file():
-        # Restoring the archived DNN files enables its menu without changing GRU.
-        group, items = navigation[1]
-        navigation[1] = (group, items + (("DNN Replication V2", "dnn", "account_tree"),))
-    pages = {page for _, items in navigation for page, _, _ in items}
+    pages = {page for _, items in NAVIGATION for page, _, _ in items}
     if st.session_state.get("navigation") not in pages:
         st.session_state["navigation"] = "Overview"
     current = st.session_state["navigation"]
@@ -48,7 +42,7 @@ def render_sidebar():
             unsafe_allow_html=True,
         )
         with st.container(key="sidebar_nav"):
-            for group, items in navigation:
+            for group, items in NAVIGATION:
                 with st.container(key=f"sidebar_group_{group.lower()}"):
                     label = {"Workspace": "Kết quả & phân tích", "Experiments": "Thử nghiệm", "Project": "Dự án"}[group]
                     st.markdown(f'<div class="sb-group-label">{label}</div>', unsafe_allow_html=True)

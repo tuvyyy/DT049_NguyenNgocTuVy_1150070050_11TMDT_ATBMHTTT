@@ -96,13 +96,16 @@ class TestGRUExecutionUI(unittest.TestCase):
             self.assertTrue(self.app.error)
             launch.assert_not_called()
 
-    def test_other_gru_views_work_and_dnn_is_archived(self):
+    def test_other_gru_and_benchmark_views_work(self):
         self.app.button(key="overview_mode_1").click().run()
         self.assertFalse(self.app.exception)
-        if (DEMO / "dnn_v2.py").exists():
-            self.assertIn("nav_dnn", [button.key for button in self.app.button])
-        else:
-            self.assertNotIn("nav_dnn", [button.key for button in self.app.button])
+        self.assertEqual(
+            [button.key for button in self.app.sidebar.button],
+            [
+                "nav_overview", "nav_models", "nav_attacks", "nav_errors",
+                "nav_threshold", "nav_ablation", "nav_reproducibility",
+            ],
+        )
         for key in ("nav_models", "nav_attacks", "nav_errors", "nav_threshold", "nav_ablation", "nav_reproducibility"):
             self.app.button(key=key).click().run()
             self.assertFalse(self.app.exception, key)

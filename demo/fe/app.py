@@ -43,10 +43,6 @@ def run_app():
             render_gru_workflow()
         else:
             render_overview()
-    elif page == "DNN Replication V2":
-        # This extension is available only after restoring the end-of-term backup.
-        from dnn_v2 import render_dnn_v2
-        render_dnn_v2()
     else:
         with st.container(key="research_page"):
             _benchmark_header()
