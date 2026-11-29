@@ -2,7 +2,7 @@
 
 Nhánh `main` dùng cho demo giữa kỳ trên HAI 21.03.
 [Nhánh `full-project`](https://github.com/tuvyyy/DT049_NguyenNgocTuVy_1150070050_11TMDT_ATBMHTTT/tree/full-project)
-giữ bản đầy đủ: UI, DNN, tài liệu và các phân tích bổ sung.
+chứa dashboard GRU, tài liệu và các phân tích bổ sung.
 
 ## Chạy trên Kali
 
