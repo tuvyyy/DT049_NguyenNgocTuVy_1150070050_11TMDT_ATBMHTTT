@@ -102,8 +102,8 @@ def stop(path):
     (path / "active.lock").unlink(missing_ok=True)
 
 
-def launch(path, stage, sessions=None):
-    """Launch an allowlisted Python worker; never execute user-supplied shell text."""
+def launch(path, stage, sessions=None, *, wait=False):
+    """Launch a worker and return its PID, or wait and return its exit status."""
     path = run_path(path)
     if stage not in STAGES:
         raise ValueError("Thao tác không hợp lệ.")
@@ -129,14 +129,16 @@ def launch(path, stage, sessions=None):
                 cwd=str(ROOT), stdout=output, stderr=subprocess.STDOUT,
                 creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
             )
-        # The worker owns state changes, avoiding parent/child completion races.
-        Thread(target=process.wait, daemon=True).start()
-        return process.pid
     except Exception as error:
         state.update(status="failed", error=str(error))
         _write(path / "state.json", state)
         lock.unlink(missing_ok=True)
         raise
+    # The worker owns state changes, avoiding parent/child completion races.
+    if wait:
+        return process.wait()
+    Thread(target=process.wait, daemon=True).start()
+    return process.pid
 
 
 def _array_paths(source, session):

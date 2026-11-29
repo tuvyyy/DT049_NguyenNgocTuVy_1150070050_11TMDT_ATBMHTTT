@@ -34,15 +34,20 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
 import torch
-import torch.nn as nn
-from torch.utils.data import DataLoader
 
 # Add src to path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(REPO_ROOT / "src"))
 
+from evaluate_final_test import (
+    extract_normal_false_alarm_events,
+    extract_predicted_alarm_events,
+    match_events_one_to_one,
+    score_persistence,
+    score_ridge,
+)
+from gru_inference import score_gru
 from gru_model import OneStepGRU
-from gru_dataset import SessionWindowDataset
 
 PROCESSED_TEST_DIR = REPO_ROOT / "data" / "processed" / "hai_21_03" / "final_test"
 METRICS_DIR = REPO_ROOT / "results" / "metrics"
@@ -62,131 +67,6 @@ def setup_logger():
     ch.setFormatter(formatter)
     logger.addHandler(ch)
     return logger
-
-
-def score_persistence(feats: np.ndarray) -> np.ndarray:
-    targets = feats[30:]
-    preds = feats[29:-1]
-    diffs = targets.astype(np.float64) - preds.astype(np.float64)
-    return np.sqrt(np.mean(diffs ** 2, axis=1)).astype(np.float32)
-
-
-def score_ridge(feats: np.ndarray, ridge_model) -> np.ndarray:
-    inputs = feats[29:-1]
-    targets = feats[30:]
-    preds = ridge_model.predict(inputs).astype(np.float64)
-    diffs = targets.astype(np.float64) - preds
-    return np.sqrt(np.mean(diffs ** 2, axis=1)).astype(np.float32)
-
-
-def score_gru(feats: np.ndarray, model: nn.Module, device: torch.device, batch_size: int = 512) -> np.ndarray:
-    ds = SessionWindowDataset([feats], window_size=30, stride=1)
-    loader = DataLoader(ds, batch_size=batch_size, shuffle=False, num_workers=0)
-    scores_list = []
-    model.eval()
-    with torch.no_grad():
-        for bx, by in loader:
-            bx = bx.to(device)
-            preds = model(bx).cpu().numpy().astype(np.float64)
-            targets = by.numpy().astype(np.float64)
-            diffs = targets - preds
-            scores_list.append(np.sqrt(np.mean(diffs ** 2, axis=1)).astype(np.float32))
-    return np.concatenate(scores_list)
-
-
-def extract_predicted_alarm_events(session_name: str, model_id: str, scores: np.ndarray, threshold: float, target_timestamps: np.ndarray):
-    is_alarm = (scores > threshold)
-    diff = np.diff(np.pad(is_alarm.astype(np.int8), (1, 1), "constant"))
-    starts = np.where(diff == 1)[0]
-    ends = np.where(diff == -1)[0] - 1
-    events = []
-    for idx, (s, e) in enumerate(zip(starts, ends)):
-        alarm_id = f"{session_name}_{model_id}_alm_{idx+1:04d}"
-        s_time = pd.Timestamp(target_timestamps[s])
-        e_time = pd.Timestamp(target_timestamps[e])
-        dur = int(e - s + 1)
-        sub_scores = scores[s : e + 1]
-        events.append({
-            "session_name": session_name,
-            "model_id": model_id,
-            "alarm_id": alarm_id,
-            "start_idx": int(s),
-            "end_idx": int(e),
-            "start_time": s_time,
-            "end_time": e_time,
-            "duration_seconds": dur,
-            "peak_score": float(np.max(sub_scores)),
-            "mean_score": float(np.mean(sub_scores)),
-        })
-    return events
-
-
-def extract_normal_false_alarm_events(session_name: str, is_alarm_common: np.ndarray, is_attack_common: np.ndarray, target_timestamps: np.ndarray):
-    normal_alarm = is_alarm_common & (is_attack_common == 0)
-    diff = np.diff(np.pad(normal_alarm.astype(np.int8), (1, 1), "constant"))
-    starts = np.where(diff == 1)[0]
-    ends = np.where(diff == -1)[0] - 1
-    events = []
-    for idx, (s, e) in enumerate(zip(starts, ends)):
-        dur = int(e - s + 1)
-        events.append({
-            "session_name": session_name,
-            "start_idx": int(s),
-            "end_idx": int(e),
-            "start_time": pd.Timestamp(target_timestamps[s]),
-            "end_time": pd.Timestamp(target_timestamps[e]),
-            "duration_seconds": dur,
-        })
-    return events
-
-
-def match_events_one_to_one(evaluable_attacks: list, predicted_alarms: list, is_alarm_common: np.ndarray, target_timestamps: np.ndarray):
-    sorted_attacks = sorted(evaluable_attacks, key=lambda a: a["effective_start"])
-    sorted_alarms = sorted(predicted_alarms, key=lambda e: e["start_time"])
-    matched_attack_ids = set()
-    matched_alarm_ids = set()
-    matched_pairs = []
-    delays = {}
-
-    for atk in sorted_attacks:
-        a_start = atk["effective_start"]
-        a_end = atk["orig_end"]
-        earliest_match = None
-        for alm in sorted_alarms:
-            if alm["alarm_id"] in matched_alarm_ids:
-                continue
-            if max(a_start, alm["start_time"]) <= min(a_end, alm["end_time"]):
-                earliest_match = alm
-                break
-
-        if earliest_match is not None:
-            matched_attack_ids.add(atk["event_id"])
-            matched_alarm_ids.add(earliest_match["alarm_id"])
-            matched_pairs.append((atk, earliest_match))
-            c_s = atk["effective_start_idx"] - 30
-            c_e = atk["orig_end_idx"] - 30
-            interval_alarm_idxs = np.where(is_alarm_common[c_s : c_e + 1])[0]
-            if len(interval_alarm_idxs) > 0:
-                first_detect_idx = c_s + interval_alarm_idxs[0]
-                detect_time = pd.Timestamp(target_timestamps[first_detect_idx])
-                delay_sec = max(0.0, (detect_time - a_start).total_seconds())
-                delays[atk["event_id"]] = delay_sec
-            else:
-                delays[atk["event_id"]] = 0.0
-        else:
-            delays[atk["event_id"]] = np.nan
-
-    unmatched_attacks = [a for a in sorted_attacks if a["event_id"] not in matched_attack_ids]
-    unmatched_alarms = [e for e in sorted_alarms if e["alarm_id"] not in matched_alarm_ids]
-    return {
-        "matched_pairs": matched_pairs,
-        "tp_count": len(matched_pairs),
-        "fn_count": len(unmatched_attacks),
-        "fp_count": len(unmatched_alarms),
-        "unmatched_attacks": unmatched_attacks,
-        "unmatched_alarms": unmatched_alarms,
-        "delays": delays,
-    }
 
 
 def main():

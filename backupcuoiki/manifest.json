@@ -42,14 +42,6 @@
       "checkout_sha256": "cbd93499fc4bcde6e543340d42b67fee07669d0704fe52a8b5f8131b6e10cebc"
     },
     {
-      "source": "docs/DT049_MIDTERM_FINAL_AUDIT.txt",
-      "archive": "backupcuoiki/tai_lieu/docs/DT049_MIDTERM_FINAL_AUDIT.txt",
-      "group": "documents",
-      "copy": false,
-      "sha256": "1db71003a5f433ebce551487e2542721621a2def4104e0f211e853d19c9c6adf",
-      "checkout_sha256": "c05c0c944b78849b409f6a54258cf947d9c88e5e98ee764261937333820f5c72"
-    },
-    {
       "source": "docs/eda_and_split_design.md",
       "archive": "backupcuoiki/tai_lieu/docs/eda_and_split_design.md",
       "group": "documents",
@@ -104,70 +96,6 @@
       "copy": false,
       "sha256": "fac028ef23fd2f9fce7e311dc1a35db9aff4f600de679152c6c69ed10ce03bd7",
       "checkout_sha256": "4acc6c7d680009b358c49bb28f329fff4d5ccd6e889406a043bedcb235f11dba"
-    },
-    {
-      "source": "README.md",
-      "archive": "backupcuoiki/tai_lieu/README_DAY_DU.md",
-      "group": "documents",
-      "copy": true,
-      "sha256": "f48acb44975d20ba4cd893fea30773f2717e84fa6c9d59085982e43e632d760f",
-      "checkout_sha256": "49f149d9023063a0420d001b1689446b16c029db396c74a9983c6752ac46519b"
-    },
-    {
-      "source": "src/window_dataset.py",
-      "archive": "backupcuoiki/legacy/src/window_dataset.py",
-      "group": "legacy",
-      "copy": false,
-      "sha256": "6eb9997ae3d26e2799debfb2c7bba69a0e4a9cc9e00cfe90aa42e587ab6f9cf8",
-      "checkout_sha256": "ddea164b7aa684b805eb4661561b1a96ee2b78dfdeaaef85aa7a663f74ff6a29"
-    },
-    {
-      "source": "results/metrics/archive_30epochs/baseline_comparison_validation_30epochs.csv",
-      "archive": "backupcuoiki/legacy/results/metrics/archive_30epochs/baseline_comparison_validation_30epochs.csv",
-      "group": "legacy",
-      "copy": false,
-      "sha256": "fc56048d9940a35080d9e466a1098508a29270ab2c89688202e5d82aecd2d350",
-      "checkout_sha256": "7e68f95528912d9b0e5b0c6d48ebe6e056374c177177ee015fd484a22fe44e0e"
-    },
-    {
-      "source": "results/metrics/archive_30epochs/checkpoint_sha256_30epochs.txt",
-      "archive": "backupcuoiki/legacy/results/metrics/archive_30epochs/checkpoint_sha256_30epochs.txt",
-      "group": "legacy",
-      "copy": false,
-      "sha256": "5d6027e1ee81b33e0b0f7e581c6d4b77ea89f14559ad43a8c803dc0efb6bc649",
-      "checkout_sha256": "68c81871a380fcaf172a5ef0f0389d0ce77c0e44e27bbc4b81b780e6a129bbfc"
-    },
-    {
-      "source": "results/metrics/archive_30epochs/gru_metadata.json",
-      "archive": "backupcuoiki/legacy/results/metrics/archive_30epochs/gru_metadata.json",
-      "group": "legacy",
-      "copy": false,
-      "sha256": "118f854f31f9581c48dd8c59d383f42940e4def9fd80cd910c83807bf215e369",
-      "checkout_sha256": "6b0600c6435981868e16dc90f4aeefea6f55021bff843d0eebda5e26a4fe293c"
-    },
-    {
-      "source": "results/metrics/archive_30epochs/gru_multiseed_validation.csv",
-      "archive": "backupcuoiki/legacy/results/metrics/archive_30epochs/gru_multiseed_validation.csv",
-      "group": "legacy",
-      "copy": false,
-      "sha256": "403b411751ae83349b6aca96a49560a041b12678246a018e56575b57f6bee68f",
-      "checkout_sha256": "5e07544904b4278113766d740c1be0f6a4324125f8865f3d1143008cca94e6a8"
-    },
-    {
-      "source": "results/metrics/archive_30epochs/gru_thresholds.json",
-      "archive": "backupcuoiki/legacy/results/metrics/archive_30epochs/gru_thresholds.json",
-      "group": "legacy",
-      "copy": false,
-      "sha256": "3b9f80c719e690be5c9da18b6ba50af5c03be88420f7e38f0e4398733145eccf",
-      "checkout_sha256": "d1112e044933d463c7b596dc3715f0287f31198ef8ca5acec9310b5a73d0f77a"
-    },
-    {
-      "source": "results/metrics/archive_30epochs/gru_window_selection.csv",
-      "archive": "backupcuoiki/legacy/results/metrics/archive_30epochs/gru_window_selection.csv",
-      "group": "legacy",
-      "copy": false,
-      "sha256": "d874bab592b6cd4998f3e469013dde115840f127cb1acc5d314c6dbbf57ab926",
-      "checkout_sha256": "edf9c7c215cdd6f80d2fd68fc6cc12f9d28fc894a646af48a0052e45fe8f40e0"
     }
   ]
 }

@@ -1,3 +1,2 @@
 # Archived snapshots keep their exact Git bytes on both Windows and Kali.
 /backupcuoiki/tai_lieu/** -text -whitespace
-/backupcuoiki/legacy/** -text -whitespace

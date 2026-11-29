@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 class TestMidtermLayout(unittest.TestCase):
     def test_all_archived_files_keep_original_content(self):
         manifest = json.loads((ROOT / "backupcuoiki/manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(manifest["files"]), 21)
+        self.assertEqual(len(manifest["files"]), 12)
         for entry in manifest["files"]:
             archive = ROOT / entry["archive"]
             self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), entry["sha256"], str(archive))

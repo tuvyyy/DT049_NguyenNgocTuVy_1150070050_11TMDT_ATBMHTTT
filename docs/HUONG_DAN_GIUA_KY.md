@@ -37,9 +37,8 @@ Event F1, Normal FA/h, Median Delay. Đây vẫn là các số đọc từ artif
 
 ## Lời thoại khoảng 45–60 giây
 
-Mẫu này dựa vào run đã lưu trong `demo_gru_60s.txt`. Chỉ đọc các con số này nếu
-đã chạy thử thành công trên Kali và output thực tế khớp. Nếu chọn run khác,
-nói theo output thật, không sửa số để khớp mẫu.
+Lời thoại minh họa run nhanh seed 42 trên `test1`. Khi bảo vệ, đọc các con số
+từ output thực tế của run đã chọn.
 
 **Sau `./show log` (khoảng 15 giây):**
 
@@ -70,7 +69,8 @@ sai số tăng hoặc giảm; nếu chưa kiểm chứng thì nói chưa kết l
 | `src/gru_dataset.py` | Cắt cửa sổ trong từng phiên, không ghép qua ranh giới hai file. |
 | `src/train_gru.py` | Dùng `torch.nn.MSELoss` và `torch.optim.Adam`; lưu checkpoint tốt nhất theo validation. |
 | `demo/show_event.py` | Đọc artifact hoặc suy luận một sự kiện, không gọi hàm train và không ghi file kết quả. |
-| `src/evaluate_final_test.py` | Phép tính RMSE và quy tắc ghép sự kiện của benchmark. |
+| `src/gru_inference.py` | Tính RMSE cho demo và benchmark bằng cùng một hàm. |
+| `src/evaluate_final_test.py` | Áp dụng ngưỡng và ghép sự kiện để tính các chỉ số benchmark. |
 
 PyTorch cung cấp các khối GRU, loss và optimizer; phần của dự án là ứng dụng
 chúng vào quy trình HAI: tiền xử lý, cửa sổ, lựa chọn ngưỡng và đánh giá.
@@ -95,10 +95,8 @@ không tự chuyển trạng thái hoặc sửa metric.
   tín hiệu trên HAI 21.03. Bài báo Kuchař & Fujdiak (2025) đánh giá phân loại
   bốn trạng thái trên một bộ dữ liệu robot riêng.
 
-## Bằng chứng và phần cần kiểm tra lại
+## Kiểm tra trước buổi demo
 
-`demo_gru_60s.txt` là bản đầu ra cũ đã lưu trong Git, có ghi nguồn ở đầu file.
-Nó không phải log mới và không chứng minh checkpoint/dữ liệu trên máy khác còn nguyên.
-Các test tự động dùng dữ liệu tổng hợp, không phải HAI thật. Môi trường Codex
-không có run mẫu và dữ liệu HAI cục bộ; người trình bày cần chạy lại ba lệnh
-trên Kali, thêm `--detail` để đối chiếu ngưỡng, RMSE và thời gian trước giờ bảo vệ.
+Tạo run mới theo [README](../README.md#tạo-run-demo-và-chạy-terminal) nếu máy
+Kali chưa có run. Chạy thử ba lệnh với `--detail` để đối chiếu ngưỡng, RMSE
+và thời gian trên HAI trước giờ bảo vệ.

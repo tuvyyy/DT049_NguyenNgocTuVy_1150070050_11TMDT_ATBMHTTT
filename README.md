@@ -5,6 +5,57 @@ ngưỡng chọn trên dữ liệu bình thường và đối chiếu cảnh bá
 PyTorch cung cấp `nn.GRU`, `nn.MSELoss` và `torch.optim.Adam`; dự án xây dựng
 quy trình dữ liệu, cửa sổ thời gian, huấn luyện, chọn ngưỡng và đánh giá trên HAI.
 
+## Chạy từ bản clone mới trên Kali
+
+### Cài môi trường và tải HAI
+
+Benchmark gốc dùng Python 3.14.7 và PyTorch CPU. Tạo môi trường với Python 3.14
+và cài các phiên bản trong `requirements-lock.txt`:
+
+```bash
+git clone --branch full-project https://github.com/tuvyyy/DT049_NguyenNgocTuVy_1150070050_11TMDT_ATBMHTTT.git DT049
+cd DT049
+python3.14 -m venv .venv
+.venv/bin/python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-lock.txt
+.venv/bin/python scripts/download_hai.py
+```
+
+Script tải tám CSV nén HAI 21.03 vào `data/source/hai_repo/hai-21.03/` từ
+commit `2a814cebc9a66b06c9e5cd545e2d72e65d383737` và kiểm SHA-256 theo
+`results/audit/hai_21_03_sha256.txt`. Chạy lại cùng lệnh sẽ tải các file thiếu
+hoặc sai checksum. Dùng `.venv/bin/python scripts/download_hai.py --verify-only`
+để kiểm tra dữ liệu đã tải khi ngoại tuyến.
+
+### Đối chiếu benchmark đã lưu
+
+```bash
+.venv/bin/python -B DT049_replay_GRU_readonly.py --repo .
+```
+
+Script dùng CSV gốc và scaler đã đóng băng để chuẩn hóa dữ liệu trong bộ nhớ,
+rồi suy luận với checkpoint GRU seed 42 trên `test1`–`test5`. Đối chiếu các
+dòng `MATCH` với CSV trong `results/metrics/`. Kết quả tổng tham chiếu là
+40/50 sự kiện, Event F1 0,188235, 2,822 cảnh báo giả/giờ bình thường và
+độ trễ trung bình khoảng 29,1 giây. Thêm `--session test1` để thử riêng một phiên.
+
+### Tạo run demo và chạy Terminal
+
+```bash
+if DT049_RUN="$(.venv/bin/python -B demo/create_demo_run.py)"; then
+    export DT049_RUN
+    ./show samples
+    ./show log
+    ./show result
+    ./show event
+fi
+```
+
+Lệnh tạo run kiểm lại checksum, chuẩn hóa dữ liệu bằng scaler đã lưu và ghi
+mảng `.npy` vào thư mục riêng `runs/gru/<id>/data/`. GRU học với seed 42,
+tối đa 10.000 dòng mỗi phiên học/kiểm định và 3 epoch, rồi đánh giá trên
+toàn bộ `test1`. Đường dẫn run mới được in ra để các lệnh `show` dùng đúng
+checkpoint, ngưỡng và log. Mỗi bước ghi log trong cùng thư mục run.
+
 ## Demo terminal khoảng 60 giây
 
 Trong thư mục repo trên Kali, với môi trường `.venv` và run đã chuẩn bị:
@@ -37,7 +88,7 @@ nguyên vẹn tới Python. Ví dụ sau cần thay `<id>` bằng tên thư mụ
 `./show samples --run runs/gru/<id>` dùng train1 và giới hạn dòng trong manifest/cấu hình
 của run được chọn. Lệnh cần `models/preprocessing/scaler_metadata.json`, cấu hình
 `configs/primary_gru.yaml` và PyYAML để đọc bước nhảy huấn luyện. Các giá trị được
-tính khi chạy; không dùng `demo_gru_60s.txt`, bảng kết quả hay nhãn tấn công.
+tính từ checkpoint và dữ liệu của run đang chọn.
 Ba mẫu dùng cùng mô hình đã lưu, không minh họa ba lần cập nhật trọng số trong quá khứ.
 
 `--detail` hiện thêm thông tin run/checkpoint; với lệnh đánh giá còn có metric,
@@ -48,8 +99,8 @@ Lời thoại và checklist nằm trong [hướng dẫn giữa kỳ](docs/HUONG_
 
 **Clone GitHub không cung cấp sẵn dữ liệu HAI hoặc run demo.** `.gitignore` loại
 `data/source/`, `data/raw/`, `data/processed/`, `results/logs/` và `runs/gru/`.
-Cần giữ lại run đã chạy trên Kali và dữ liệu mà `data_manifest.json` trỏ tới.
-`demo_gru_60s.txt` chỉ là bản đầu ra đã lưu, không thay thế các file đó.
+Có thể tạo run mới theo các lệnh trên. Khi dùng lại run đã chạy trên Kali, cần
+giữ cả dữ liệu mà `data_manifest.json` trỏ tới.
 
 Nếu chưa có môi trường, tạo `.venv` và cài các phiên bản trong lock file:
 
@@ -102,13 +153,11 @@ chiếu RMSE tính lại với scores đã lưu; không dùng file này thay cho
 | Kiểm thử | test1 đầy đủ | test1–test5, 50 sự kiện |
 | Checkpoint | `runs/gru/<id>/gru.pt` | `models/primary/gru_w30_seed42.pt` |
 | Ngưỡng seed 42 | Khoảng 1.605896 trong run mẫu | Khoảng 1.058582 |
-| Cảnh báo khớp nhãn | 5/5 trong bản đầu ra lưu | 40/50 trong CSV chính thức |
+| Cảnh báo khớp nhãn | 5/5 trong run mẫu | 40/50 trong CSV chính thức |
 
-Số demo ở đây là tham chiếu từ `demo_gru_60s.txt`, không phải hằng số trả về của
-script. Run khác có thể cho kết quả khác. Các kiểm tra dùng artifact của chính
-run được chọn; không chỉnh số cho giống mẫu. Metric nghiên cứu đầy đủ giữ ở
-`results/metrics/final_test_summary.csv` và các CSV liên quan.
-5/5 sự kiện khớp nhãn không có nghĩa tất cả cảnh báo đều đúng.
+Kết quả demo phụ thuộc vào run được chọn. Dùng `./show result --detail` để
+xem Event F1 và cảnh báo giả ngoài số sự kiện khớp nhãn. Các chỉ số benchmark
+nằm trong `results/metrics/final_test_summary.csv` và các CSV liên quan.
 
 DT049 dùng GRU để dự báo tín hiệu HAI và đánh giá khả năng phát hiện bất thường
 so với hai baseline Persistence và Ridge. Bài báo Kuchař & Fujdiak (2025)
@@ -123,9 +172,8 @@ phân loại bốn trạng thái trên một bộ dữ liệu robot riêng.
 ```
 
 Kiểm thử terminal dùng dữ liệu tổng hợp và trọng số kiểm thử để kiểm tra lỗi,
-phép tính RMSE và tính chỉ đọc. Chúng không chứng minh thực nghiệm HAI thật
-đã được xác minh. Ở đợt rà soát này, môi trường Codex không có run demo/dữ liệu
-HAI cục bộ; cần chạy lại ba lệnh và đối chiếu trực tiếp trên Kali.
+phép tính RMSE và tính chỉ đọc. Dùng lệnh đối chiếu benchmark ở trên để kiểm tra
+checkpoint với dữ liệu HAI thật.
 
 Dashboard vẫn khởi động bằng `bash demo/run_dashboard.sh` khi cần tra cứu;
 không cần mở trong buổi demo terminal.

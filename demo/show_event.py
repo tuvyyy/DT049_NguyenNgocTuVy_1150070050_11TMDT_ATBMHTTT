@@ -159,38 +159,31 @@ def load_result(run, event_id=EVENT):
     run.update(result=result, events=events, event_id=event_id)
 
 
-def score_window(checkpoint, features, expected=None):
-    """Same W=30 model and float64 RMSE calculation as score_gru in src/."""
-    import numpy as np
+def load_demo_model(checkpoint, training=None):
+    """Load CPU weights and verify the metadata shared by event and sample demos."""
     import torch
-    from torch.utils.data import DataLoader
+
     sys.path.insert(0, str(ROOT / "src"))
-    from gru_dataset import SessionWindowDataset
     from gru_model import OneStepGRU
+
     torch.set_num_threads(min(4, os.cpu_count() or 1))
-    # Nạp file trọng số đã học lên CPU; đối chiếu cửa sổ, seed và vòng học của checkpoint.
     saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
     expect("Cửa sổ checkpoint", saved["window_size"], 30)
-    if expected is not None:
-        expect("Seed checkpoint/training", saved["seed"], expected["seed"])
-        expect("Epoch checkpoint/training", saved["epoch"], expected["best_epoch"])
+    if training is not None:
+        expect("Seed checkpoint/training", saved["seed"], training["seed"])
+        expect("Epoch checkpoint/training", saved["epoch"], training["best_epoch"])
     model = OneStepGRU()
-    # Khôi phục trọng số đã học vào đúng kiến trúc GRU, rồi chuyển sang chế độ dự đoán.
     model.load_state_dict(saved["model_state_dict"])
-    model.eval()
-    # Mỗi mẫu dùng 30 thời điểm để đoán thời điểm kế tiếp; stride=1 tạo RMSE từng giây.
-    loader = DataLoader(SessionWindowDataset([features], window_size=30, stride=1), batch_size=512, shuffle=False, num_workers=0)
-    parts = []
-    # Chỉ dự đoán bằng mô hình đã lưu; no_grad tắt tính gradient, không điều chỉnh trọng số.
-    with torch.no_grad():
-        for inputs, targets in loader:
-            # Dự đoán 79 giá trị tín hiệu kế tiếp từ cửa sổ 30 mẫu quá khứ.
-            predictions = model(inputs).numpy().astype(np.float64)
-            # So giá trị thật với dự đoán; targets ở đây là tín hiệu thật, không phải nhãn.
-            differences = targets.numpy().astype(np.float64) - predictions
-            # RMSE mỗi thời điểm: bình phương chênh lệch, lấy trung bình 79 tín hiệu, rồi căn.
-            parts.append(np.sqrt(np.mean(differences ** 2, axis=1)).astype(np.float32))
-    return np.concatenate(parts)
+    return model.eval()
+
+
+def score_window(checkpoint, features, expected=None):
+    import torch
+
+    model = load_demo_model(checkpoint, expected)
+    from gru_inference import score_gru
+
+    return score_gru(features, model, torch.device("cpu"))
 
 
 def inspect_event(run):
@@ -292,7 +285,7 @@ def inspect_samples(run):
     from torch.utils.data import DataLoader
     sys.path.insert(0, str(ROOT / "src"))
     from gru_dataset import SessionWindowDataset
-    from gru_model import OneStepGRU
+    from gru_inference import prediction_rmse
 
     # Tên và thứ tự cột lấy từ metadata mà pipeline chuẩn hóa của dự án sử dụng.
     metadata = read_json(ROOT / "models/preprocessing/scaler_metadata.json")
@@ -346,19 +339,11 @@ def inspect_samples(run):
     expect("Số cửa sổ dự đoán", len(dataset), count)
     inputs, targets = next(iter(DataLoader(dataset, batch_size=count, shuffle=False, num_workers=0)))
     checkpoint = run["path"] / "gru.pt"
-    saved = torch.load(require(checkpoint), map_location="cpu", weights_only=True)
-    expect("Cửa sổ checkpoint/training", saved["window_size"], window)
-    expect("Seed checkpoint/training", saved["seed"], run["trained"]["seed"])
-    expect("Epoch checkpoint/training", saved["epoch"], run["trained"]["best_epoch"])
-    torch.set_num_threads(min(4, os.cpu_count() or 1))
-    model = OneStepGRU()
-    model.load_state_dict(saved["model_state_dict"])
-    model.eval()
+    model = load_demo_model(require(checkpoint), run["trained"])
     with torch.no_grad():
-        predictions = model(inputs).numpy().astype(np.float64)
-    actual = targets.numpy().astype(np.float64)
-    # Cùng công thức RMSE trên 79 tín hiệu và kiểu lưu float32 như score_gru.
-    scores = np.sqrt(np.mean((actual - predictions) ** 2, axis=1)).astype(np.float32)
+        predictions = model(inputs).numpy()
+    actual = targets.numpy()
+    scores = prediction_rmse(actual, predictions)
     if not np.isfinite(predictions).all() or not np.isfinite(scores).all():
         raise DemoError("Dự đoán train1 hoặc RMSE không hữu hạn; không hiển thị kết quả.")
     expect("SHA-256 checkpoint sau suy luận samples", digest(checkpoint), run["checksum"])

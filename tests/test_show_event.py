@@ -279,7 +279,7 @@ class TestTerminalDemo(unittest.TestCase):
             root = Path(temporary)
             for directory in ("demo", "src"):
                 (root / directory).mkdir()
-            for name in ("show", "demo/show_event.py", "src/gru_model.py", "src/gru_dataset.py"):
+            for name in ("show", "demo/show_event.py", "src/gru_model.py", "src/gru_dataset.py", "src/gru_inference.py"):
                 shutil.copyfile(ROOT / name, root / name)
             interpreter = root / ".venv/bin/python"
             interpreter.parent.mkdir(parents=True)
