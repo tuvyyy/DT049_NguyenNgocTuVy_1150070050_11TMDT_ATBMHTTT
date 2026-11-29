@@ -4,6 +4,17 @@ Nhánh `main` dùng cho demo giữa kỳ trên HAI 21.03.
 [Nhánh `full-project`](https://github.com/tuvyyy/DT049_NguyenNgocTuVy_1150070050_11TMDT_ATBMHTTT/tree/full-project)
 chứa dashboard GRU, tài liệu và các phân tích bổ sung.
 
+## Từ bản clone mới trên Kali
+
+Dùng nhánh `full-project` để tải dữ liệu, đối chiếu benchmark và tạo run demo
+ngay trong cùng một bản clone. Hướng dẫn từng lệnh nằm trong
+[README của `full-project`](https://github.com/tuvyyy/DT049_NguyenNgocTuVy_1150070050_11TMDT_ATBMHTTT/tree/full-project#chạy-từ-bản-clone-mới-trên-kali).
+
+```bash
+git clone --branch full-project https://github.com/tuvyyy/DT049_NguyenNgocTuVy_1150070050_11TMDT_ATBMHTTT.git DT049
+cd DT049
+```
+
 ## Chạy trên Kali
 
 Trong thư mục dự án, với môi trường `.venv` và run đã chuẩn bị:
@@ -49,6 +60,14 @@ Một run có `settings.json`, `training.json`, `gru.pt`, `data_manifest.json`,
 thời gian cách nhau một giây. Nhãn tấn công chỉ dùng đối chiếu, không đưa vào GRU.
 
 Nguồn HAI: [icsdataset/hai](https://github.com/icsdataset/hai), phiên bản 21.03.
+Để chuẩn bị dữ liệu trên `main` cho benchmark, tải CSV gốc và kiểm SHA-256:
+
+```bash
+python3 scripts/download_hai.py
+# Kiểm tra lại các file đã tải, không cần mạng
+python3 scripts/download_hai.py --verify-only
+```
+
 Train1+train2 dùng học; train3 chọn mô hình/ngưỡng; test1–test5 dùng đánh giá.
 Demo nhanh và benchmark là hai lần chạy khác nhau, không trộn số liệu.
 

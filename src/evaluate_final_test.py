@@ -42,11 +42,9 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
 import torch
-import torch.nn as nn
-from torch.utils.data import DataLoader
 
+from gru_inference import score_gru
 from gru_model import OneStepGRU
-from gru_dataset import SessionWindowDataset
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = REPO_ROOT / "configs" / "final_evaluation.yaml"
@@ -119,29 +117,6 @@ def score_ridge(feats: np.ndarray, ridge_model) -> np.ndarray:
     diffs = targets.astype(np.float64) - preds
     scores = np.sqrt(np.mean(diffs ** 2, axis=1)).astype(np.float32)
     return scores
-
-
-def score_gru(feats: np.ndarray, model: nn.Module, device: torch.device, batch_size: int = 512) -> np.ndarray:
-    """
-    GRU: input rows [t-30 : t], target row t.
-    Evaluated for target index t >= 30.
-    Returns float32 RMSE array of length len(feats) - 30.
-    """
-    ds = SessionWindowDataset([feats], window_size=30, stride=1)
-    loader = DataLoader(ds, batch_size=batch_size, shuffle=False, num_workers=0)
-    scores_list = []
-
-    model.eval()
-    with torch.no_grad():
-        for bx, by in loader:
-            bx = bx.to(device)
-            preds = model(bx).cpu().numpy().astype(np.float64)
-            targets = by.numpy().astype(np.float64)
-            diffs = targets - preds
-            batch_scores = np.sqrt(np.mean(diffs ** 2, axis=1)).astype(np.float32)
-            scores_list.append(batch_scores)
-
-    return np.concatenate(scores_list)
 
 
 # =============================================================================

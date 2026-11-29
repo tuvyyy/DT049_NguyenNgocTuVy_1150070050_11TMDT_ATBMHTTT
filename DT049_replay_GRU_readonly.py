@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent read-only replay of DT049 GRU seed 42 on HAI 21.03.
+"""Read-only replay of DT049 GRU seed 42 on HAI 21.03.
 
 From the repository on Kali:
     ./.venv/bin/python DT049_replay_GRU_readonly.py --repo . --session test1
@@ -18,7 +18,10 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from torch import nn
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+from gru_inference import score_gru
+from gru_model import OneStepGRU
 
 WINDOW = 30
 FEATURES = 79
@@ -33,17 +36,6 @@ RAW_SHA = {
     "test4": "51380fd28fd985b94a10cae3d8b80926becb3af9f233f2d3a38ab8be9482a482",
     "test5": "f0d59308b167ed95d0e81fb3e27c906682c9b21d3dba0ab4c4d696565df35179",
 }
-
-
-class OneStepGRU(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.gru = nn.GRU(input_size=FEATURES, hidden_size=64, num_layers=1, batch_first=True, dropout=0.0)
-        self.fc = nn.Linear(64, FEATURES)
-
-    def forward(self, x):
-        _, h = self.gru(x)
-        return self.fc(h[-1])
 
 
 def sha256(path):
@@ -104,19 +96,6 @@ def load_session(repo, session):
     if len(intervals(attack == 1)) != EXPECTED[session][1]:
         raise ValueError(f"Unexpected number of attack events for {session}")
     return features, attack, source
-
-
-@torch.inference_mode()
-def score_session(model, features, batch_size):
-    count = len(features) - WINDOW
-    scores = np.empty(count, dtype=np.float32)
-    for start in range(0, count, batch_size):
-        end = min(start + batch_size, count)
-        batch = np.stack([features[i:i + WINDOW] for i in range(start, end)]).astype(np.float32)
-        predicted = model(torch.from_numpy(batch)).cpu().numpy().astype(np.float64)
-        target = np.asarray(features[start + WINDOW:end + WINDOW], dtype=np.float64)
-        scores[start:end] = np.sqrt(np.mean((target - predicted) ** 2, axis=1)).astype(np.float32)
-    return scores
 
 
 def evaluate_session(scores, labels):
@@ -182,7 +161,8 @@ def compare(result, saved):
         ("Event Recall", "recall", "event_recall", 0.0001),
         ("Event F1", "f1", "event_f1", 0.0001),
         ("Normal false alarms/hour", "fa_h", "normal_fa_events_per_hour", 0.0002),
-        ("Mean detection delay (sec)", "mean_delay", "mean_delay_sec", 0.02),
+        ("Mean detection delay (sec)", "mean_delay",
+         "mean_delay_sec" if "mean_delay_sec" in saved else "delay_mean_sec", 0.02),
     ]
     for label, observed_key, saved_key, tolerance in fields:
         if saved_key not in saved or not saved[saved_key]:
@@ -207,7 +187,7 @@ def smoke():
     torch.nn.functional.mse_loss(prediction, target).backward()
     optimizer.step()
     assert prediction.shape == (2, FEATURES)
-    assert sum(p.numel() for p in model.parameters()) == 32975
+    assert model.count_parameters() == 32975
     assert not torch.equal(before, model.fc.weight)
     print("SMOKE TEST PASS (SYNTHETIC DATA ONLY; NOT HAI): forward, backward, Adam update")
 
@@ -239,9 +219,11 @@ def main():
     sessions = list(EXPECTED) if args.session == "all" else [args.session]
     totals = {"tp": 0, "fn": 0, "fp_events": 0, "normal_fa": 0, "normal_seconds": 0, "delays": []}
     print(f"HAI 21.03 GRU SEED 42 REPLAY: threshold Q99.9 = {THRESHOLD:.9f}")
+    device = torch.device("cpu")
     for session in sessions:
         features, labels, source = load_session(repo, session)
-        metrics = evaluate_session(score_session(model, features, args.batch_size), labels)
+        scores = score_gru(features, model, device, args.batch_size)
+        metrics = evaluate_session(scores, labels)
         print(f"{session}: {source}; TP={metrics['tp']}, FN={metrics['fn']}, "
               f"unmatched alarm events={metrics['fp_events']}, normal FA={metrics['normal_fa']}")
         compare(summarize(metrics), read_saved(repo, session))
