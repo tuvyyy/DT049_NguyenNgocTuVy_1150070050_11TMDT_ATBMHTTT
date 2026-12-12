@@ -249,8 +249,10 @@ def extract_normal_false_alarm_events(session_name: str, is_alarm_common: np.nda
     return events
 
 
-def match_events_one_to_one(evaluable_attacks: list, predicted_alarms: list, is_alarm_common: np.ndarray, target_timestamps: np.ndarray):
+def match_events_one_to_one(evaluable_attacks: list, predicted_alarms: list, is_alarm_common: np.ndarray, target_timestamps: np.ndarray, *, delay_mode: str = "historical"):
     """
+    Select historical delay or the first overlap with the matched alarm.
+
     Deterministic 1-to-1 chronological matching within a test file:
     1. Sort attacks by effective_start.
     2. Sort alarms by start_time.
@@ -259,6 +261,8 @@ def match_events_one_to_one(evaluable_attacks: list, predicted_alarms: list, is_
       matched_attacks, matched_alarms, unmatched_attacks (FN), unmatched_alarms (FP),
       detection_delays_dict: {event_id: delay_seconds}
     """
+    if delay_mode not in {"historical", "matched_overlap"}:
+        raise ValueError(f"Unknown detection delay mode: {delay_mode}")
     sorted_attacks = sorted(evaluable_attacks, key=lambda a: a["effective_start"])
     sorted_alarms = sorted(predicted_alarms, key=lambda e: e["start_time"])
 
@@ -285,6 +289,10 @@ def match_events_one_to_one(evaluable_attacks: list, predicted_alarms: list, is_
             matched_attack_ids.add(atk["event_id"])
             matched_alarm_ids.add(earliest_match["alarm_id"])
             matched_pairs.append((atk, earliest_match))
+            if delay_mode == "matched_overlap":
+                overlap_start = max(a_start, earliest_match["start_time"])
+                delays[atk["event_id"]] = (overlap_start - a_start).total_seconds()
+                continue
 
             # Detection delay: first alarm-positive timestamp in [effective_start, end]
             # Since target_timestamps is index-aligned with is_alarm_common:

@@ -1,0 +1,45 @@
+﻿schema_version: 1
+audited_commit: "8f2e35f9bc4b8e1683cc2d7fdb3616ec90567eca"
+model:
+  input_size: 79
+  window_size: 30
+  hidden_size: 54
+  num_layers: 1
+  bidirectional: false
+  batch_first: true
+  dropout: 0.0
+  output_size: 79
+  output_activation: linear
+  trainable_parameters: 33505
+environment:
+  device: cpu
+  num_threads: 4
+  num_interop_threads: 1
+training:
+  seeds: [42, 43, 44]
+  sessions: [train1, train2]
+  validation_session: train3
+  stride: 5
+  validation_stride: 5
+  batch_size: 256
+  evaluation_batch_size: 512
+  num_workers: 0
+  loss: MSE
+  optimizer: Adam
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  max_epochs: 50
+  patience: 5
+  min_delta: 0.00001
+  gradient_clip: 1.0
+calibration:
+  session: train3
+  stride: 1
+  quantile: 0.999
+  method: linear
+test:
+  sessions: [test1, test2, test3, test4, test5]
+  stride: 1
+  target_min_index: 30
+  scored_targets: 401855
+  events: 50

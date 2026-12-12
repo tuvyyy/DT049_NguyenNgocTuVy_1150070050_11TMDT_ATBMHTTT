@@ -13,11 +13,13 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import sys
 from pathlib import Path
 
 import numpy as np
 import torch
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from gru_inference import score_gru
@@ -125,14 +127,43 @@ def evaluate_session(scores, labels):
     }
 
 
+def validate_config(repo):
+    with (repo / "configs/final_evaluation.yaml").open(encoding="utf-8") as stream:
+        config = yaml.safe_load(stream)
+    try:
+        timeline = config["common_evaluation_timeline"]
+        data = config["data"]
+        model = config["models"]["gru_primary"]
+        sessions = {row["name"]: row["expected_rows"] for row in data["test_sessions"]}
+        if (timeline["historical_window_length"] != WINDOW
+                or timeline["minimum_target_row_index"] != WINDOW
+                or model["window_size"] != WINDOW or data["feature_count"] != FEATURES
+                or model["canonical_seed"] != 42
+                or model["checkpoints"][42]["primary_operating_threshold"] != THRESHOLD
+                or sessions != {name: values[0] for name, values in EXPECTED.items()}):
+            raise ValueError("Final evaluation config differs from the frozen replay protocol")
+    except (TypeError, KeyError) as exc:
+        raise ValueError("Missing or invalid frozen replay config field") from exc
+
+
 def read_saved(repo, session=None):
     path = (repo / "results/metrics/final_per_file.csv" if session
             else repo / "results/metrics/final_test_summary.csv")
-    if not path.is_file():
-        return None
-    with path.open(encoding="utf-8", newline="") as handle:
-        matches = [row for row in csv.DictReader(handle)
-                   if row["model_id"] == "gru_seed42" and (session is None or row["session"] == session)]
+    required = {"model_id", "event_level_fp", "event_recall", "event_f1",
+                "normal_fa_events_per_hour"}
+    required |= ({"session", "tp_events", "fn_events", "mean_delay_sec"} if session else
+                 {"tp_detected", "fn_missed", "delay_mean_sec"})
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle, strict=True)
+        header = reader.fieldnames or []
+        if not required.issubset(header) or len(header) != len(set(header)):
+            raise ValueError(f"Invalid benchmark CSV header: {path}")
+        matches = []
+        for row in reader:
+            if None in row or None in row.values():
+                raise ValueError(f"Invalid benchmark CSV row {reader.line_num}: {path}")
+            if row["model_id"] == "gru_seed42" and (session is None or row["session"] == session):
+                matches.append(row)
     if len(matches) != 1:
         raise ValueError(f"Expected one gru_seed42 row in {path}; found {len(matches)}")
     return matches[0]
@@ -151,9 +182,6 @@ def summarize(result):
 
 
 def compare(result, saved):
-    if saved is None:
-        print("Saved metrics CSV not found: no comparison possible")
-        return
     fields = [
         ("TP", "tp", "tp_events" if "tp_events" in saved else "tp_detected", 0),
         ("FN", "fn", "fn_events" if "fn_events" in saved else "fn_missed", 0),
@@ -164,15 +192,23 @@ def compare(result, saved):
         ("Mean detection delay (sec)", "mean_delay",
          "mean_delay_sec" if "mean_delay_sec" in saved else "delay_mean_sec", 0.02),
     ]
+    differences = []
     for label, observed_key, saved_key, tolerance in fields:
-        if saved_key not in saved or not saved[saved_key]:
-            print(f"  {label}: no saved value")
-            continue
         observed = float(result[observed_key])
-        expected = float(saved[saved_key])
+        value = saved.get(saved_key, "")
+        if observed_key == "mean_delay" and result["tp"] == 0 and value.strip().lower() in {"", "nan"}:
+            print(f"  {label}: undefined for zero detections => MATCH")
+            continue
+        expected = float(value)
+        if not math.isfinite(expected) or not math.isfinite(observed):
+            raise ValueError(f"Non-finite value for {label}")
         delta = observed - expected
+        matches = abs(delta) <= tolerance
         print(f"  {label}: replay={observed:.6f}, saved={expected:.6f}, "
-              f"delta={delta:+.6f} => {'MATCH' if abs(delta) <= tolerance else 'DIFF'}")
+              f"delta={delta:+.6f} => {'MATCH' if matches else 'DIFF'}")
+        if not matches:
+            differences.append(label)
+    return differences
 
 
 def smoke():
@@ -206,6 +242,10 @@ def main():
         smoke()
         return
     repo = args.repo.resolve()
+    validate_config(repo)
+    sessions = list(EXPECTED) if args.session == "all" else [args.session]
+    saved_sessions = {name: read_saved(repo, name) for name in sessions}
+    saved_total = read_saved(repo) if args.session == "all" else None
     checkpoint_path = repo / "models/primary/gru_w30_seed42.pt"
     if not checkpoint_path.is_file():
         raise FileNotFoundError(checkpoint_path)
@@ -216,7 +256,7 @@ def main():
     model.load_state_dict(checkpoint["model_state_dict"], strict=True)
     model.eval()
 
-    sessions = list(EXPECTED) if args.session == "all" else [args.session]
+    differences = []
     totals = {"tp": 0, "fn": 0, "fp_events": 0, "normal_fa": 0, "normal_seconds": 0, "delays": []}
     print(f"HAI 21.03 GRU SEED 42 REPLAY: threshold Q99.9 = {THRESHOLD:.9f}")
     device = torch.device("cpu")
@@ -226,19 +266,22 @@ def main():
         metrics = evaluate_session(scores, labels)
         print(f"{session}: {source}; TP={metrics['tp']}, FN={metrics['fn']}, "
               f"unmatched alarm events={metrics['fp_events']}, normal FA={metrics['normal_fa']}")
-        compare(summarize(metrics), read_saved(repo, session))
+        differences.extend(f"{session}: {name}" for name in
+                           compare(summarize(metrics), saved_sessions[session]))
         for key in ["tp", "fn", "fp_events", "normal_fa", "normal_seconds"]:
             totals[key] += metrics[key]
         totals["delays"].extend(metrics["delays"])
     print("TOTAL REPLAY:", summarize(totals))
     if args.session == "all":
         print("COMPARISON TO SAVED BENCHMARK (replay minus saved):")
-        compare(summarize(totals), read_saved(repo))
+        differences.extend(f"total: {name}" for name in compare(summarize(totals), saved_total))
+    if differences:
+        raise ValueError("Benchmark differences: " + ", ".join(differences))
     print("The paper classifies four states on different robot data; there is no valid direct accuracy delta.")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, RuntimeError, ValueError, KeyError) as exc:
-        sys.exit(f"REPLAY FAILED (no results claimed): {exc}")
+    except (OSError, RuntimeError, ValueError, KeyError, csv.Error, yaml.YAMLError) as exc:
+        sys.exit(f"REPLAY FAILED: {exc}")

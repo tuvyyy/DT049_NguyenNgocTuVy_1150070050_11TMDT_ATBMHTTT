@@ -38,6 +38,22 @@ dòng `MATCH` với CSV trong `results/metrics/`. Kết quả tổng tham chiế
 40/50 sự kiện, Event F1 0,188235, 2,822 cảnh báo giả/giờ bình thường và
 độ trễ trung bình khoảng 29,1 giây. Thêm `--session test1` để thử riêng một phiên.
 
+### Mã nguồn thực nghiệm cuối kỳ
+
+- [Đối chứng LSTM](experiments/lstm_w30_h54/README.md) và [đối chứng USAD](experiments/usad_w30/README.md).
+- `audit_final/` chứa mã kiểm toán dùng trong các thực nghiệm. `final_verification/tools/` chứa công cụ đối chiếu dữ liệu, ngưỡng và kết quả.
+- Replay trả mã thoát khác 0 khi thiếu cấu hình, tệp benchmark không đọc được hoặc kết quả vượt sai số cho phép.
+
+Kiểm thử mã nguồn sau khi cài môi trường theo lock file:
+
+```bash
+.venv/bin/python -B -m unittest discover -s final_verification/tests -p 'test_*.py'
+.venv/bin/python -B -m unittest discover -s experiments/lstm_w30_h54/tests -p 'test_*.py'
+.venv/bin/python -B -m unittest discover -s experiments/usad_w30/tests -p 'test_*.py'
+```
+
+Checkpoint, score archive và log của lượt thực nghiệm cuối kỳ được lưu trong các gói bằng chứng đi kèm. Khi cần chạy lại preflight của lượt đó, dùng một checkout riêng tại mốc đã kiểm toán `8f2e35f9bc4b8e1683cc2d7fdb3616ec90567eca` với tên nhánh cục bộ `full-project` và khôi phục hồ sơ gốc theo manifest.
+
 ### Tạo run demo và chạy Terminal
 
 ```bash

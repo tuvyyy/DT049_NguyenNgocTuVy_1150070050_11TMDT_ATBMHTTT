@@ -1,2 +1,7 @@
 # Archived snapshots keep their exact Git bytes on both Windows and Kali.
 /backupcuoiki/tai_lieu/** -text -whitespace
+
+# Frozen DT049 audit and experiment sources keep their manifest SHA-256.
+/audit_final/*.py -text whitespace=cr-at-eol,-blank-at-eof
+/experiments/lstm_w30_h54/** -text whitespace=cr-at-eol,-blank-at-eof
+/experiments/usad_w30/** -text whitespace=cr-at-eol,-blank-at-eof
