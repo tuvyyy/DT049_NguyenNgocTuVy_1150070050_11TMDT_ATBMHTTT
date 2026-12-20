@@ -1,30 +1,43 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-if [[ $# -ne 1 ]]; then
-  printf 'Usage: bash %s <empty evidence parent directory>\n' "$0" >&2
+mode="${1:---current}"
+if [[ "$mode" != --current && "$mode" != --historical ]] || (( $# > 2 )); then
+  echo "Usage: bash verify_kali.sh [--current|--historical] [evidence-directory]" >&2
   exit 2
 fi
+root="$(cd -- "$(dirname -- "$0")/../.." && pwd -P)"
+parent="${2:-$root/build/verification}"
+mkdir -p -- "$parent"
+parent="$(cd -- "$parent" && pwd -P)"
+work="$(mktemp -d "$parent/dt049.XXXXXXXX")"
+evidence="$work/evidence"
+mkdir "$evidence"
+echo "Evidence: $evidence"
+exec > >(tee "$evidence/verification.log") 2>&1
+echo "Mode $mode"
+uname -srmo
+if [[ -r /etc/os-release ]]; then
+  grep -E '^(ID|PRETTY_NAME)=' /etc/os-release || true
+fi
+export PYTHONHASHSEED=42 PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1
+if [[ "$mode" == --current ]]; then
+  cd -- "$root"
+  py="${DT049_PYTHON:-.venv/bin/python}"
+  if [[ ! -f "$py" ]]; then
+    echo "Create .venv first or set DT049_PYTHON to its interpreter" >&2
+    exit 2
+  fi
+  "$py" scripts/check_current.py
+  exit 0
+fi
+# Legacy reproduction always uses a separate clone.
+if [[ ! -r /etc/os-release ]]; then exit 2; fi
 . /etc/os-release
 if [[ "$ID" != kali ]]; then
-  printf 'Kali Linux is required, found %s\n' "$ID" >&2
+  echo "Historical mode requires Kali" >&2
   exit 2
 fi
-mkdir -p -- "$1"
-parent="$(cd -- "$1" && pwd -P)"
-work="$(mktemp -d "$parent/dt049-kali.XXXXXXXX")"
-evidence="$work/evidence"
 repo="$work/repo"
-mkdir -- "$evidence"
-exec > >(tee "$evidence/verification.log") 2>&1
-cat /etc/os-release
-uname -a
-if grep -qi microsoft /proc/sys/kernel/osrelease; then
-  printf 'Runtime type: Kali on WSL\n'
-elif command -v systemd-detect-virt >/dev/null; then
-  printf 'Virtualization: '
-  systemd-detect-virt || true
-fi
 git clone --branch full-project https://github.com/tuvyyy/DT049_NguyenNgocTuVy_1150070050_11TMDT_ATBMHTTT.git "$repo"
 cd -- "$repo"
 git checkout --detach 8f2e35f9bc4b8e1683cc2d7fdb3616ec90567eca

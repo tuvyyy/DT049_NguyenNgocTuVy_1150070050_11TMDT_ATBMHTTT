@@ -18,7 +18,8 @@ def launch(run, config, args):
     cfg_path = HERE / "config.json"
     write(run / "frozen_config.json", config)
     write(run / "provenance.json", dict(base_config_sha256=digest(cfg_path), frozen_config_sha256=digest(run / "frozen_config.json"),
-                                       usad_sha256=digest(HERE / "usad.py"), runner_sha256=digest(Path(__file__))))
+                                       usad_sha256=digest(HERE / "usad.py"), runner_sha256=digest(Path(__file__)),
+                                       cpu_policy_sha256=digest(HERE/"cpu_policy.py")))
     for seed in config["seeds"]:
         env = dict(os.environ, PYTHONHASHSEED=str(seed), OMP_WAIT_POLICY="PASSIVE", KMP_BLOCKTIME="0",
                    PYTHONIOENCODING="utf-8")
@@ -199,9 +200,8 @@ def main():
     conf=read(run/"frozen_config.json")
     if digest(run/"frozen_config.json")!=read(run/"provenance.json")["frozen_config_sha256"]:
         raise ValueError("Frozen configuration changed")
-    process=psutil.Process()
-    if hasattr(process,"cpu_affinity"):
-        process.cpu_affinity(conf["cpu_affinity"])
+    from cpu_policy import configure
+    configure(psutil.Process(), conf, apply=True)
     import torch
     from threadpoolctl import threadpool_limits
     from experiment_inputs import load_scaler

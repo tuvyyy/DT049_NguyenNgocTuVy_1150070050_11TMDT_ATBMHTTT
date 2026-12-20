@@ -1,4 +1,4 @@
-"""Verify DT049 product entry points in a temporary Git archive on Windows."""
+"""Verify DT049 product entry points in a temporary Git archive on Windows or Linux."""
 import json
 import os
 import shlex
@@ -17,7 +17,20 @@ from urllib.request import urlopen
 OUT = Path(__file__).resolve().parent / "evidence"
 ROOT = OUT.parents[1]
 SOURCE = Path("data/source/hai_repo/hai-21.03")
-BASH = Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "Git/bin/bash.exe"
+def find_bash(platform):
+    if platform == "nt":
+        candidate = Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "Git/bin/bash.exe"
+        if candidate.is_file():
+            return candidate
+    executable = shutil.which("bash")
+    if executable:
+        return Path(executable)
+    if platform != "nt" and Path("/bin/bash").is_file():
+        return Path("/bin/bash")
+    raise FileNotFoundError("Install Bash or Git Bash and add it to PATH")
+
+
+BASH = find_bash(os.name)
 ENV = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
 PYTHON = [sys.executable, "-B"]
 
@@ -91,6 +104,7 @@ def dashboard(stage):
 
 
 def main():
+    OUT.mkdir(parents=True, exist_ok=True)
     temp = Path(tempfile.mkdtemp(prefix="dt049-audit-stage-"))
     stage = temp / "project"
     stage.mkdir()
@@ -100,7 +114,7 @@ def main():
         source.extractall(stage, filter="data")
     shutil.copytree(ROOT / SOURCE, stage / SOURCE)
     print("Temporary archive stage:", stage, flush=True)
-    results = {"stage": str(stage), "scope": "Windows and Git Bash, Git archive of HEAD",
+    results = {"stage": str(stage), "scope": f"{sys.platform} and Bash, Git archive of HEAD",
                "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()}
     operations = [
         ("official_replay_seed42", PYTHON + ["DT049_replay_GRU_readonly.py", "--repo", "."]),

@@ -18,9 +18,9 @@ if args.family=='usad':
         parser.error('Provide pinned --etapr directory')
     sys.path.insert(0,str(args.etapr.resolve()))
     from eTaPR_pkg import etapr
-    if hasattr(psutil.Process(),'cpu_affinity'):
-        if not set(read(u/'config.json')['cpu_affinity']) <= set(psutil.Process().cpu_affinity()):
-            raise RuntimeError('Original USAD requires logical processors 0,2,4,6')
+    sys.path.insert(0,str(u))
+    from cpu_policy import configure
+    configure(psutil.Process(), read(u/'config.json'), apply=False)
 elif args.family=='lstm':
     sys.path.insert(0,str(L))
     import experiment_inputs as inp

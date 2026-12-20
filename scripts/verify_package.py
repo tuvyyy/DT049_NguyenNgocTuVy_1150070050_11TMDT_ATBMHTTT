@@ -37,7 +37,7 @@ def check(lock=False):
     u=usad/'runs/dt049-final-01'
     data=json.loads((u/'provenance.json').read_text())
     for file,key in [(usad/'usad.py','usad'),(usad/'config.json','base_config'),
-                     (usad/'run_usad.py','runner'),(u/'frozen_config.json','frozen_config')]:
+                     (usad/'archive/run_usad_cf92b66.py.txt','runner'),(u/'frozen_config.json','frozen_config')]:
         require(digest(file)==data[key+'_sha256'],file.name)
     with (u/'file_inventory.csv').open(encoding='utf-8-sig') as f:
         for row in csv.DictReader(f):
@@ -54,6 +54,15 @@ def check(lock=False):
             body=(ROOT/n).read_text(encoding='utf-8-sig')
             require(chr(65533) not in body,n)
     print('UTF-8 OK')
+    gru=ROOT/'models/primary'
+    refs=json.loads((gru/'gru_metadata.json').read_text(encoding='utf-8-sig'))['checkpoint_sha256']
+    for seed in (42,43,44):
+        model=gru/f'gru_w30_seed{seed}.pt'
+        require(digest(model)==refs[model.name],model.name)
+        folder=u/f'seed{seed}'
+        frozen_usad=json.loads((folder/'threshold.json').read_text())
+        require(digest(folder/'checkpoint.pt')==frozen_usad['checkpoint_sha256'],seed)
+    print('Nine benchmark checkpoints OK')
     print('USAD inventory, LSTM checkpoints and calibration OK')
     links=list(scan())
     require(not any(r['issue'] for r in links),'Run scripts/check_links.py')
