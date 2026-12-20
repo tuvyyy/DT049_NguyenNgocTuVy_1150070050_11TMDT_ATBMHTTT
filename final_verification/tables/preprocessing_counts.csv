@@ -1,0 +1,9 @@
+﻿session,role,rows_before,rows_after,raw_columns,label_columns_source,float32_features,label_columns_separate,rows_imputed,rows_dropped,rows_inserted,constant_features_after,nan_after,inf_after,windows_w30_stride5,targets_common_stride1
+train1,fit+train,216001,216001,84,4,79,0,0,0,0,22,0,0,43195.0,215971
+train2,fit+train,226801,226801,84,4,79,0,0,0,0,22,0,0,45355.0,226771
+train3,validation,478801,478801,84,4,79,0,0,0,0,22,0,0,95755.0,478771
+test1,test,43201,43201,84,4,79,4,0,0,0,21,0,0,,43171
+test2,test,118801,118801,84,4,79,4,0,0,0,19,0,0,,118771
+test3,test,108001,108001,84,4,79,4,0,0,0,19,0,0,,107971
+test4,test,39601,39601,84,4,79,4,0,0,0,21,0,0,,39571
+test5,test,92401,92401,84,4,79,4,0,0,0,19,0,0,,92371

@@ -1,0 +1,5 @@
+﻿Tài liệu,Hướng giải quyết,Liên hệ với DT049
+[2] Goh và cs. (2017),Dùng RNN dự báo chuỗi trong CPS; nhận biết sai lệch giữa dự báo và quan sát.,Cơ sở cho baseline hồi tiếp dự báo.
+[3] Tang và cs. (2023),GRN kết hợp GRU và mạng đồ thị để học quan hệ tín hiệu và hỗ trợ giải thích.,GRU thuần chưa có mô hình đồ thị tường minh.
+[4] Deng & Hooi (2021),GDN khai thác cấu trúc quan hệ giữa biến trong chuỗi đa biến.,Hướng đối chứng về quan hệ liên tín hiệu.
+[5] Su và cs. (2019),OmniAnomaly học biểu diễn xác suất bằng mạng hồi tiếp ngẫu nhiên.,Khác RMSE tất định; cần quy đổi giao thức đánh giá.

@@ -1,0 +1,5 @@
+﻿Tài liệu / bộ dữ liệu,Đặc điểm,Hạn chế khi chuyển sang DT049
+"[10] Shin và cs. (2021), HAI","Testbed HIL, HAI 21.03 mở rộng điểm đo và kịch bản so với 20.07.",Không đại diện mọi nhà máy; nhãn không tương đương bốn lớp [1].
+"[11] Goh và cs., SWaT","Testbed xử lý nước sáu giai đoạn, dữ liệu quá trình và tấn công.","Khác quy trình, schema, thời lượng và nhãn HAI."
+"[12] Ahmed và cs. (2017), WADI",Testbed phân phối nước; mở rộng nghiên cứu CPS nước.,Cần tiền xử lý và quy tắc chia riêng; chưa đánh giá ngoài HAI.
+[13] Kho HAI chính thức,"Các phiên bản HAI 20.07, 21.03, 22.04, 23.05 và HAIEnd.",Không gộp phiên bản tùy ý vì khác schema và kịch bản.

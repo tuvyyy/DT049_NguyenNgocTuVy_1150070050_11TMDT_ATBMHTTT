@@ -1,0 +1,7 @@
+﻿Phương pháp,Giao thức,Trạng thái
+"Persistence, Ridge",HAI 21.03; ngưỡng Q99.9; test1–test5,Có benchmark
+GRU 42/43/44,W=30; cùng split; 79 feature,Có benchmark
+LSTM 42/43/44,W=30; hidden=54; cùng split/scaler/evaluator,"Đã chạy; đủ checkpoint, history, predictions và log"
+USAD 42/43/44,W=30; điểm tái tạo; Q99.9; cùng timeline,Đã chạy đủ ba seed
+GRU biến thể gom cảnh báo,Chọn tham số trên validation độc lập,Chưa chạy
+Đánh giá ngoài miền,Campaign HAI độc lập hoặc bộ ICS khác,Chưa chạy

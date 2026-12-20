@@ -1,0 +1,21 @@
+﻿comparison,metric,lstm_minus_gru,lower_95,upper_95,unit,total_resamples,finite_resamples,analysis
+seed42,event_f1,-0.009130816505706768,-0.03539532440241658,0.010100458615418223,whole paired session,3125,3125,exploratory; five test sessions
+seed42,event_recall,0.039999999999999925,-0.0714285714285714,0.08749999999999991,whole paired session,3125,3125,exploratory; five test sessions
+seed42,fa_per_hour,0.48560986286866115,0.11223414536815923,0.8374338812838977,whole paired session,3125,3125,exploratory; five test sessions
+seed42,point_fpr,0.00017815875472120706,5.29994575349641e-05,0.0003038736556210339,whole paired session,3125,3125,exploratory; five test sessions
+seed42,mean_common_delay_seconds,3.2105263157894726,-0.03333333333333144,6.914893617021278,whole paired session,3125,3125,exploratory; five test sessions
+seed43,event_f1,-0.00736072082731315,-0.02087515054195102,0.029878114550749624,whole paired session,3125,3125,exploratory; five test sessions
+seed43,event_recall,0.020000000000000018,-0.0714285714285714,0.061224489795918324,whole paired session,3125,3125,exploratory; five test sessions
+seed43,fa_per_hour,0.19241145509890378,-0.4855100632273728,0.6392285806200935,whole paired session,3125,3125,exploratory; five test sessions
+seed43,point_fpr,0.00018324900485609872,-3.5124144336817114e-05,0.00029567045691714284,whole paired session,3125,3125,exploratory; five test sessions
+seed43,mean_common_delay_seconds,-1.5526315789473664,-2.6785714285714306,-0.8536585365853675,whole paired session,3125,3125,exploratory; five test sessions
+seed44,event_f1,-0.009384029983120185,-0.0283480480799915,0.008139608139608151,whole paired session,3125,3125,exploratory; five test sessions
+seed44,event_recall,0.0,0.0,0.0,whole paired session,3125,3125,exploratory; five test sessions
+seed44,fa_per_hour,0.17408655461329348,-0.04738163803587314,0.39857782085723503,whole paired session,3125,3125,exploratory; five test sessions
+seed44,point_fpr,0.00021124538059800265,0.0001229746448641317,0.0003150922169888389,whole paired session,3125,3125,exploratory; five test sessions
+seed44,mean_common_delay_seconds,-4.599999999999998,-10.02127659574468,0.0,whole paired session,3125,3125,exploratory; five test sessions
+mean_of_three_fixed_seeds,event_f1,-0.008625189105380035,-0.01917233256413527,0.007176523875240916,whole paired session,3125,3125,exploratory; five test sessions
+mean_of_three_fixed_seeds,event_recall,0.01999999999999998,-0.047619047619047596,0.048309178743961345,whole paired session,3125,3125,exploratory; five test sessions
+mean_of_three_fixed_seeds,fa_per_hour,0.2840359575269528,-0.047599025806605244,0.4909730259714409,whole paired session,3125,3125,exploratory; five test sessions
+mean_of_three_fixed_seeds,point_fpr,0.00019088438005843614,6.721026327604323e-05,0.0002529909958800482,whole paired session,3125,3125,exploratory; five test sessions
+mean_of_three_fixed_seeds,mean_common_delay_seconds,-0.9807017543859639,-3.3051513051513055,1.2393518518518505,whole paired session,3125,3125,exploratory; five test sessions

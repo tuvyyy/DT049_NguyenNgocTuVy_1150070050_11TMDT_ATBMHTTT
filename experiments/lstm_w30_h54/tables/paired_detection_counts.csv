@@ -1,0 +1,4 @@
+﻿seed,both_detected,both_missed,lstm_only,gru_only,mean_delay_delta_sec,median_delay_delta_sec
+42,38,6,4,2,3.210526315789474,0.0
+43,38,9,2,1,-1.5526315789473684,0.0
+44,40,8,1,1,-4.6,0.0

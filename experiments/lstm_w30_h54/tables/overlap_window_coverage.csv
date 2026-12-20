@@ -1,0 +1,6 @@
+﻿session,raw_rows_identical_to_train,duplicate_target_rows,windows_excluded,windows_retained
+test1,0,0,0,43171
+test2,1,1,1,118770
+test3,43201,43171,43201,64770
+test4,0,0,0,39571
+test5,0,0,0,92371

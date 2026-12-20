@@ -1,0 +1,4 @@
+   model_id  tp_detected  event_f1  normal_fa_events_per_hour  point_ap
+usad_seed42           41  0.713043                   0.366498  0.551344
+usad_seed43           41  0.700855                   0.393985  0.561254
+usad_seed44           41  0.719298                   0.375660  0.552634

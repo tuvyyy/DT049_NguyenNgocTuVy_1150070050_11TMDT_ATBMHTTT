@@ -84,7 +84,7 @@ $$\alpha \in [0.01, 0.1, 1, 10, 100, 300, 1000, 3000, 10000, 30000, 100000, 3000
 3. **Tie-Break Check**: No candidates tied within numerical tolerance (`np.isclose`, $\text{atol} = 10^{-6}, \text{rtol} = 10^{-5}$). $\alpha = 300.0$ was uniquely optimal.
 4. **Permanent Freezing**: Having verified an interior optimum, Baseline 1 is permanently frozen at **$\alpha^* = 300.0$**.
 
-![Alpha Selection](../results/figures/baseline_ridge/fig_01_alpha_selection_rmse.png)
+![Alpha Selection](../../../results/figures/baseline_ridge/fig_01_alpha_selection_rmse.png)
 
 ---
 
@@ -111,7 +111,7 @@ Evaluating the frozen Ridge model ($\alpha^* = 300.0$) yields the following resi
 
 The validation Q99.9 score ($1.400928$) and training Q99.9 score ($1.403409$) differ by only **$0.18\%$**. Rather than claiming global process stationarity across disparate operating regimes, we observe specifically that **the upper-tail residual-score distributions are similar across development training and normal validation**.
 
-![Score Distributions](../results/figures/baseline_ridge/fig_02_persistence_vs_ridge_distributions.png)
+![Score Distributions](../../../results/figures/baseline_ridge/fig_02_persistence_vs_ridge_distributions.png)
 
 ---
 
@@ -132,8 +132,8 @@ Threshold calibration follows the predetermined empirical quantile protocol on N
   - Maximum duration: **3 seconds**
   - **471 out of 475 validation events (99.16%) are exactly 1 second long** (isolated single-sample step spikes). Only 4 events persist for 2 seconds, and zero events exceed 3 seconds.
 
-![Validation Timeline](../results/figures/baseline_ridge/fig_03_ridge_validation_timeline.png)
-![Event Durations](../results/figures/baseline_ridge/fig_04_ridge_event_durations.png)
+![Validation Timeline](../../../results/figures/baseline_ridge/fig_03_ridge_validation_timeline.png)
+![Event Durations](../../../results/figures/baseline_ridge/fig_04_ridge_event_durations.png)
 
 ---
 
@@ -191,16 +191,16 @@ Evaluating root mean squared residuals per feature under Ridge predictions ($\al
 
 Residual dynamics remain concentrated in high-frequency electrical signals, HIL coupling variables, and rotational/vibrational sensors, where measurement noise cannot be linearly predicted.
 
-![Top Residual Contributors](../results/figures/baseline_ridge/fig_05_top_residual_contributors.png)
+![Top Residual Contributors](../../../results/figures/baseline_ridge/fig_05_top_residual_contributors.png)
 
 ---
 
 ## 9. Reproducibility & Permanent Freezing
 
 Baseline 1 is permanently frozen with the following saved artifacts:
-- **Trained Model Weights**: [`models/baselines/ridge.joblib`](file:///home/kali/DT049/models/baselines/ridge.joblib)
-- **Model Metadata**: [`models/baselines/ridge_metadata.json`](file:///home/kali/DT049/models/baselines/ridge_metadata.json)
-- **Model Selection Table**: [`results/metrics/baseline_ridge_model_selection.csv`](file:///home/kali/DT049/results/metrics/baseline_ridge_model_selection.csv)
-- **Validation Metrics Table**: [`results/metrics/baseline_ridge_validation.csv`](file:///home/kali/DT049/results/metrics/baseline_ridge_validation.csv)
-- **Calibrated Thresholds JSON**: [`results/metrics/baseline_ridge_thresholds.json`](file:///home/kali/DT049/results/metrics/baseline_ridge_thresholds.json)
-- **Comparison Table**: [`results/metrics/baseline_comparison_validation.csv`](file:///home/kali/DT049/results/metrics/baseline_comparison_validation.csv)
+- **Trained Model Weights**: [`models/baselines/ridge.joblib`](../../../models/baselines/ridge.joblib)
+- **Model Metadata**: [`models/baselines/ridge_metadata.json`](../../../models/baselines/ridge_metadata.json)
+- **Model Selection Table**: [`results/metrics/baseline_ridge_model_selection.csv`](../../../results/metrics/baseline_ridge_model_selection.csv)
+- **Validation Metrics Table**: [`results/metrics/baseline_ridge_validation.csv`](../../../results/metrics/baseline_ridge_validation.csv)
+- **Calibrated Thresholds JSON**: [`results/metrics/baseline_ridge_thresholds.json`](../../../results/metrics/baseline_ridge_thresholds.json)
+- **Comparison Table**: [`results/metrics/baseline_comparison_validation.csv`](../../../results/metrics/baseline_comparison_validation.csv)

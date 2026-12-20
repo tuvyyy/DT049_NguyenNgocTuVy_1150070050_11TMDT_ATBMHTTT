@@ -1,0 +1,8 @@
+﻿Bước,Nội dung,Tình trạng
+1,"Tải tám CSV nén, kiểm SHA-256 theo manifest",Có script và manifest
+2,"Tách timestamp, 79 feature và nhãn; giữ thứ tự cột",Theo pipeline đã lưu
+3,"Chuẩn hóa float32; train1+train2 có 442.802 dòng, train3 có 478.801 dòng",Có preprocessing log
+4,Fit scaler trên train1 + train2; transform train3/test bằng scaler đã khóa,Theo benchmark
+5,"Tạo cửa sổ độc lập theo từng phiên; W=30, stride test=1",401.855 target được chấm
+6,Exact-match train–test: 43.202 hàng thô; sensitivity loại cửa sổ chứa hàng trùng,Có overlap_window_coverage.csv
+7,"Missing, NaN/Inf, timestamp gap, duplicate, tín hiệu hằng; đối chiếu trước/sau",Đạt: 0 missing/NaN/Inf/gap/duplicate nội phiên; giữ nguyên số dòng.

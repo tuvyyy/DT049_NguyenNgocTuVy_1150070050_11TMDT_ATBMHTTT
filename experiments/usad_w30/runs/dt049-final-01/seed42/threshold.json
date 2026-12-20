@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "q999": 1.1744651794433594,
+  "validation_points": 478771,
+  "training_windows": 88550,
+  "validation_stride5_windows": 95755,
+  "best_epoch": 1,
+  "stop_epoch": 4,
+  "validation_best_mean": 0.2842897273023927,
+  "checkpoint_sha256": "50c8f71e5e4bb8a1f1aa8a23b672e4a683bcf42745688ad532597af5bc39f487",
+  "score_sha256": "f1c5adde104a5575d49160c48f3f63eb1e899030c9936a67c7413200778c8980",
+  "parameters": 703876,
+  "device": "cpu",
+  "python_hash_seed": "42",
+  "deterministic_algorithms": "enabled with warn_only=True",
+  "torch": "2.14.0+cpu",
+  "torch_threads": 4,
+  "interop": 1
+}

@@ -68,7 +68,7 @@ def render_sidebar():
                     "**DT049 · Research demo**\n\n"
                     "Official benchmark pages read saved artifacts. The Thực hiện GRU workspace runs training and inference in isolated folders.\n\n"
                     "**Evaluation protocol**\n\n"
-                    "Unseen official test sessions; frozen at commit `6a0613b`.\n\n"
+                    "Five official tests include 43,202 duplicate train rows. See the overlap sensitivity analysis.\n\n"
                     "**Release**\n\n"
                     "`dt049-final-test-v1`"
                 )

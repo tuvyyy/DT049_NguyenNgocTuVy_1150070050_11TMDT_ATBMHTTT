@@ -1,0 +1,12 @@
+﻿Mục,Nội dung,Trạng thái
+1,Phạm vi đánh giá,Kết quả được báo cáo trên HAI 21.03 theo cấu hình và ngưỡng đã khóa.
+2–3,Khảo sát ≥10 DOI; xác định mô hình liên quan,Có 13 bài phương pháp hoặc đánh giá ngoài bài nền. Mức tiếp cận từng nhóm tài liệu được trình bày ở Bảng 1.4.
+4–6,Dataset; khoảng trống; tổng hợp,Đã kiểm tra chất lượng HAI và overlap. Kết quả thực nghiệm giới hạn ở phiên bản HAI 21.03.
+7–8,Mục tiêu; mô tả kiến trúc,Có mục tiêu và sơ đồ kiến trúc GRU/LSTM; mô tả USAD.
+9–10,Phân phối; làm sạch; trực quan,"Có bảng chất lượng, missing/gap/constant, phân phối nhãn, thời lượng và trực quan hóa."
+11–13,"Kiến trúc, huấn luyện, đánh giá","GRU/LSTM/USAD ba seed, ngưỡng khóa; 11 cấu hình; metrics point/event/eTaPR."
+14,Chạy lại mô hình khảo sát,Đã chạy đủ ba seed của LSTM và USAD. GDN nằm ngoài phạm vi thực nghiệm.
+15,Thống kê suy luận,"Bootstrap 3.125 lượt theo phiên, McNemar exact và Holm; hậu kiểm, chưa xác nhận độc lập."
+16,Kết quả và ổn định huấn luyện,"Có lịch sử số LSTM và USAD, checkpoint và đường học GRU. Các giá trị GRU theo từng epoch chưa được lưu đầy đủ."
+17–18,Thảo luận; giới hạn,"Có phân tích lỗi, đóng góp residual, giới hạn overlap và USAD."
+19,Tài liệu tham khảo,Có metadata DOI và mức tiếp cận tài liệu. Mức tiếp cận nguồn được chỉ rõ ở Chương 1.

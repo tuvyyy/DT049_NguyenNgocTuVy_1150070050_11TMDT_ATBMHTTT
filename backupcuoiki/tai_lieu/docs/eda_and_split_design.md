@@ -47,7 +47,7 @@ The official ETRI dataset is **not globally chronological in calendar time**. Th
 ## 3. Train-Only Feature Characterization
 
 Using **Development Training data only (`train1` + `train2` = 442,802 samples)**, all 79 candidate telemetry features were characterized:
-- Full metrics recorded in [`results/audit/hai_21_03_train_feature_stats.csv`](file:///home/kali/DT049/results/audit/hai_21_03_train_feature_stats.csv).
+- Full metrics recorded in [`results/audit/hai_21_03_train_feature_stats.csv`](../../../results/audit/hai_21_03_train_feature_stats.csv).
 - Subsystem distribution:
   - **P1 (Boiler/Feedwater)**: 38 candidate features
   - **P2 (Turbine/Governor)**: 22 candidate features
@@ -64,7 +64,7 @@ The analysis distinguishes between **descriptive facts** and **feature-selection
 - **Constant in Validation (`train3`)**: The exact same **22 features** are constant in `train3`.
 - **Intermittent Features**: `P1_PCV02D`, `P2_Emerg`, and `P2_OnOff` are constant in training and validation, but become dynamic in official test recordings.
 - **Methodological Guard**: Any prior knowledge that particular training-constant features later become active in attack/test data belongs to descriptive dataset audit only and must not influence feature selection, preprocessing, window size, architecture, or threshold decisions.
-- **Retention Decision**: **All 79 candidate features are retained** in [`results/audit/hai_21_03_feature_retention_analysis.csv`](file:///home/kali/DT049/results/audit/hai_21_03_feature_retention_analysis.csv). No features are removed at this stage.
+- **Retention Decision**: **All 79 candidate features are retained** in [`results/audit/hai_21_03_feature_retention_analysis.csv`](../../../results/audit/hai_21_03_feature_retention_analysis.csv). No features are removed at this stage.
 
 ---
 
@@ -116,7 +116,7 @@ To visualize multi-loop dynamics without hard-coding or using constant signals, 
 
 ## 7. Class Imbalance Documentation (Descriptive Only)
 
-Derived strictly from the label audit manifest [`results/audit/hai_21_03_attack_events.csv`](file:///home/kali/DT049/results/audit/hai_21_03_attack_events.csv) for documentation purposes only:
+Derived strictly from the label audit manifest [`results/audit/hai_21_03_attack_events.csv`](../../../results/audit/hai_21_03_attack_events.csv) for documentation purposes only:
 - **Total Test Samples**: 402,005 seconds (111.67 hours)
 - **Normal Test Samples**: 393,058 seconds (97.77%)
 - **Attack-Labeled Samples**: 8,947 seconds (**2.23% positive class ratio**)
@@ -136,13 +136,13 @@ Derived strictly from the label audit manifest [`results/audit/hai_21_03_attack_
 
 ## 8. Visual EDA Artifacts
 
-All figures are saved under [`results/figures/eda/`](file:///home/kali/DT049/results/figures/eda/):
+All figures are saved under [`results/figures/eda/`](../../../results/figures/eda):
 
-1. **[`eda_01_telemetry_overview.png`](file:///home/kali/DT049/results/figures/eda/eda_01_telemetry_overview.png)**: Time series of the 4 representative dynamic signals across `train1` and `train2`.
-2. **[`eda_02_feature_variance_and_ranges.png`](file:///home/kali/DT049/results/figures/eda/eda_02_feature_variance_and_ranges.png)**: Top dynamic features ranked by $Q_{99} - Q_{01}$ range and standard deviation on training data.
-3. **[`eda_03_distribution_drift_comparison.png`](file:///home/kali/DT049/results/figures/eda/eda_03_distribution_drift_comparison.png)**: Boxplot comparisons of normal distributions between `train1` (Dev), `train2` (Dev), and `train3` (Val).
-4. **[`eda_04_train_feature_correlation_heatmap.png`](file:///home/kali/DT049/results/figures/eda/eda_04_train_feature_correlation_heatmap.png)**: $79 \times 79$ Pearson correlation heatmap generated from the 45,000-sample training subset (seed=42).
-5. **[`eda_05_attack_duration_distribution.png`](file:///home/kali/DT049/results/figures/eda/eda_05_attack_duration_distribution.png)**: Histogram and boxplot of attack event durations (labeled strictly as *Descriptive Only*).
+1. **[`eda_01_telemetry_overview.png`](../../../results/figures/eda/eda_01_telemetry_overview.png)**: Time series of the 4 representative dynamic signals across `train1` and `train2`.
+2. **[`eda_02_feature_variance_and_ranges.png`](../../../results/figures/eda/eda_02_feature_variance_and_ranges.png)**: Top dynamic features ranked by $Q_{99} - Q_{01}$ range and standard deviation on training data.
+3. **[`eda_03_distribution_drift_comparison.png`](../../../results/figures/eda/eda_03_distribution_drift_comparison.png)**: Boxplot comparisons of normal distributions between `train1` (Dev), `train2` (Dev), and `train3` (Val).
+4. **[`eda_04_train_feature_correlation_heatmap.png`](../../../results/figures/eda/eda_04_train_feature_correlation_heatmap.png)**: $79 \times 79$ Pearson correlation heatmap generated from the 45,000-sample training subset (seed=42).
+5. **[`eda_05_attack_duration_distribution.png`](../../../results/figures/eda/eda_05_attack_duration_distribution.png)**: Histogram and boxplot of attack event durations (labeled strictly as *Descriptive Only*).
 
 ---
 

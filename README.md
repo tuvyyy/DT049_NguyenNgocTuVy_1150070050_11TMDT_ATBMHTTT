@@ -1,195 +1,162 @@
-# DT049 — Phát hiện sai số bất thường trên HAI 21.03 bằng GRU
+# DT049 · Phát hiện bất thường trên HAI ICS Dataset
 
-Đề tài giữa kỳ dùng GRU để dự đoán mẫu tín hiệu tiếp theo, so sai số RMSE với
-ngưỡng chọn trên dữ liệu bình thường và đối chiếu cảnh báo với nhãn HAI.
-PyTorch cung cấp `nn.GRU`, `nn.MSELoss` và `torch.optim.Adam`; dự án xây dựng
-quy trình dữ liệu, cửa sổ thời gian, huấn luyện, chọn ngưỡng và đánh giá trên HAI.
+**Nguyễn Ngọc Tú Vy · MSSV 1150070050 · 11_ĐH_TMĐT**  
+An toàn và bảo mật hệ thống thông tin
 
-## Chạy từ bản clone mới trên Kali
+[Hướng dẫn demo](DEMO_GUIDE.md) · [Tài nguyên báo cáo](docs/report/README.md) · [Tra cứu theo tiêu đề](docs/report/asset_manifest.csv) · [Kết quả từng cấu hình](docs/report/tables/metrics.csv)
 
-### Cài môi trường và tải HAI
+## Câu hỏi nghiên cứu
 
-Benchmark gốc dùng Python 3.14.7 và PyTorch CPU. Tạo môi trường với Python 3.14
-và cài các phiên bản trong `requirements-lock.txt`:
+Khi một hệ thống điều khiển công nghiệp đang hoạt động, sai số dự báo của 79 tín hiệu có giúp phát hiện các khoảng bị tấn công không? DT049 đo số sự kiện phát hiện được, độ trễ và mức báo giả. Đối chứng gồm Persistence, Ridge, GRU, LSTM và USAD trên HAI 21.03.
+
+Bài báo nền của Karel Kuchar và Radek Fujdiak (2025), [Analyzing anomalies in industrial networks](https://doi.org/10.1016/j.cose.2025.104395), nghiên cứu phân loại bốn trạng thái trên dữ liệu robot. DT049 kế thừa hướng phân tích chuỗi tín hiệu công nghiệp. Dữ liệu, nhiệm vụ và thước đo khác nhau nên không so trực tiếp độ chính xác.
+
+## Cách đọc kết quả
+
+| Họ mô hình | Event F1 gốc | Event F1 sau lọc trùng |
+|---|---:|---:|
+| Persistence | 0,08765 | 0,09756 |
+| Ridge | 0,11667 | 0,12844 |
+| GRU | 0,20147 ± 0,01965 | 0,21977 ± 0,02013 |
+| LSTM | 0,19284 ± 0,01911 | 0,20964 ± 0,01561 |
+| USAD | 0,71107 ± 0,00938 | 0,71107 ± 0,00938 |
+
+Các mạng dùng trung bình ± độ lệch chuẩn mẫu của seed 42, 43, 44. **GRU42** phát hiện 40/50 sự kiện, Event F1 0,188235, 308 đợt báo giả trong 109,1411 giờ bình thường (2,822035 đợt/giờ), trễ trung bình 29,075 giây trên 40 sự kiện phát hiện. Một số bảng lịch sử làm tròn còn 2,822 và 29,07. [Theo phiên](docs/report/tables/per_session.csv) · [Theo sự kiện](docs/report/tables/events.csv) · [Theo họ](docs/report/tables/family.csv).
+
+![So sánh theo cấu hình](docs/report/figures/so_sanh_11_cau_hinh.png)
+
+### Kiến trúc và giới hạn
+
+1. Đọc riêng từng phiên HAI lấy mẫu mỗi giây, kiểm SHA, lược đồ và thời gian. Dùng train1 và train2 để khớp StandardScaler và học mô hình. Giữ đúng thứ tự 79 tín hiệu, kể cả 22 tín hiệu gần hằng. Nhãn dùng cho đánh giá.
+2. Dùng train3 để chọn checkpoint và tính phân vị 99,9% riêng. Giữ nguyên các quyết định khi chấm test1–5. GRU và LSTM dự báo giá trị tại t từ 30 mẫu trước, rồi tính RMSE trên 79 tín hiệu chuẩn hóa. USAD tái tạo cửa sổ kết thúc tại t. Điểm cao của USAD cần được diễn giải theo khác biệt thông tin đầu vào này.
+3. Dùng điều kiện điểm lớn hơn ngưỡng. Gom điểm liên tiếp thành đợt theo phiên, ghép theo thời gian một đối một với sự kiện giao nhau. Tách đợt báo giả trong thời gian bình thường để tính FA/h. Số báo động dư theo quy tắc ghép và số đợt báo giả theo giờ có thể khác nhau.
+4. Có 401.855 đích và 50 sự kiện. [Trùng dữ liệu](docs/report/tables/overlap.csv) gồm 43.202 hàng cùng thời gian và 79 giá trị với train, trong đó 43.172 hàng là đích. Loại tất cả cửa sổ chạm hàng trùng trên đoạn t−30 đến t. Không nối qua khoảng bị loại. Còn 358.653 đích và 50 sự kiện. Đây là phân tích độ nhạy với ngưỡng gốc.
+5. [Bootstrap ghép cặp](docs/report/statistics/paired_session_bootstrap_3125.csv) dùng 3.125 mẫu có thứ tự của năm phiên. Hiệu Event F1 LSTM trừ GRU là −0,008625, khoảng 95% [−0,019172, +0,007177]. Ba p McNemar sau [Holm](docs/report/statistics/mcnemar_exact_holm.csv) đều bằng 1. Số phiên ít, seed không phải các phiên độc lập. Chưa đánh giá trên dây chuyền khác.
+
+![Căn chỉnh các mô hình](docs/report/diagrams/alignment.png)
+
+## Lấy mã và xác định phiên bản
 
 ```bash
-git clone --branch full-project https://github.com/tuvyyy/DT049_NguyenNgocTuVy_1150070050_11TMDT_ATBMHTTT.git DT049
+git clone -c core.autocrlf=false --branch full-project --single-branch https://github.com/tuvyyy/DT049_NguyenNgocTuVy_1150070050_11TMDT_ATBMHTTT.git DT049
 cd DT049
+git branch --show-current
+git rev-parse HEAD
+```
+
+- `main` phục vụ demo giữa kỳ, ở `5305d5b7c5f19aa9b42283d95ef1d8af63423013` khi kiểm tra ngày 20/12/2026.
+- `8f2e35f9bc4b8e1683cc2d7fdb3616ec90567eca` là commit nền ghi trong cấu hình và hồ sơ cũ.
+- `full-project` đã kiểm ở `6de77e50cba8aa392e30df486faa2c8ca82639a4`. Bản tại SHA này có mã cuối kỳ và GRU nhưng còn thiếu đầu ra đối chứng. Hướng dẫn dưới đây dùng bản bổ sung có `release.sha256` và `docs/report/asset_manifest.csv`. Nếu thiếu hai tệp, kiểm tra nhánh và phiên bản đã được chủ repo công bố. Không dùng SHA cũ làm mã định danh của bản bổ sung.
+
+### Cấu trúc
+
+| Nơi tra cứu | Nội dung |
+|---|---|
+| [src](src) và [configs](configs) | Tiền xử lý, dự báo, học và đánh giá |
+| [models](models) và [results](results) | Scaler, Ridge, GRU, ngưỡng và kết quả lưu |
+| [audit_final](audit_final) | Điểm số, thời gian và nhãn của hai baseline và ba GRU |
+| [LSTM](experiments/lstm_w30_h54/README.md) và [USAD](experiments/usad_w30/README.md) | Mã, cấu hình, checkpoint, lịch sử và dự đoán gốc |
+| [final_verification](final_verification) | Mã đối chiếu và bảng tham chiếu |
+| [scripts](scripts) và [demo](demo) | Lệnh tái lập và giao diện |
+| [docs/report](docs/report) | Hình, sơ đồ, bảng, lịch sử và ảnh chụp |
+| `build/` và `runs/gru/` | Kết quả sinh tại chỗ, loại khỏi Git |
+
+## Cài đặt
+
+Đã kiểm trên Windows 11 x64, Python 3.14.10, PyTorch 2.14.0+cpu, RAM 15,7 GiB. Dùng Git, Python 3.14 64 bit có venv và pip, CPU và ổ đĩa còn vài GB cho thư viện cùng mảng trung gian. Không cần GPU. Chạy từ gốc dự án. Chỉ nạp mô hình joblib và PyTorch từ bản đã xác minh nguồn gốc. Kiểm SHA phát hiện thay đổi tệp, không xác thực danh tính nhà phát hành.
+
+### Windows PowerShell
+
+```powershell
+py -3.14 -m venv .venv
+$env:PYTHONUTF8 = "1"
+$P = ".\.venv\Scripts\python.exe"
+& $P -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-lock.txt
+& $P scripts/verify_package.py --lock
+& $P scripts/download_hai.py
+& $P scripts/download_hai.py --verify-only
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\check.ps1
+```
+
+Trong các lệnh tiếp theo, dùng `& $P` thay cho `python` trong cùng cửa sổ PowerShell hoặc kích hoạt môi trường ảo.
+
+### Linux và Kali
+
+Cần có Python 3.14 cùng mô-đun venv và gói CPU tương thích. Đây là hướng dẫn cho Bash. Kiểm tra lần này dùng Git Bash trên Windows, chưa chạy trên Kali thực.
+
+```bash
 python3.14 -m venv .venv
-.venv/bin/python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-lock.txt
-.venv/bin/python scripts/download_hai.py
+source .venv/bin/activate
+python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-lock.txt
+python scripts/verify_package.py --lock
+python scripts/download_hai.py
+python scripts/download_hai.py --verify-only
+bash scripts/check.sh
 ```
 
-Script tải tám CSV nén HAI 21.03 vào `data/source/hai_repo/hai-21.03/` từ
-commit `2a814cebc9a66b06c9e5cd545e2d72e65d383737` và kiểm SHA-256 theo
-`results/audit/hai_21_03_sha256.txt`. Chạy lại cùng lệnh sẽ tải các file thiếu
-hoặc sai checksum. Dùng `.venv/bin/python scripts/download_hai.py --verify-only`
-để kiểm tra dữ liệu đã tải khi ngoại tuyến.
+### Dữ liệu HAI 21.03
 
-### Đối chiếu benchmark đã lưu
+Trình tải lấy [HAI 21.03 từ phiên bản đã cố định](https://github.com/icsdataset/hai/tree/2a814cebc9a66b06c9e5cd545e2d72e65d383737/hai-21.03). [Danh sách SHA-256](results/audit/hai_21_03_sha256.txt) áp dụng cho tám tệp `train1.csv.gz` đến `train3.csv.gz` và `test1.csv.gz` đến `test5.csv.gz` trong `data/source/hai_repo/hai-21.03/`. Nếu mạng bị chặn, tải đúng tám tệp từ liên kết trên, giữ dạng nén và kiểm tra lại. Không đưa dữ liệu thô hoặc `build/` lên Git.
+
+## Chạy chương trình
+
+Đọc [luồng demo và cách xử lý lỗi](DEMO_GUIDE.md). Có thể mở ngay công cụ xem CSV sau khi cài thư viện. Để xem ca dự báo cần chạy `show_cases.py` sau khi tải HAI. Chạy từng giao diện ở terminal riêng, dừng bằng Ctrl+C.
 
 ```bash
-.venv/bin/python -B DT049_replay_GRU_readonly.py --repo .
+python scripts/show_cases.py
+python -m streamlit run demo/report.py --server.address 127.0.0.1 --server.port 8642 --browser.gatherUsageStats false
+python -m streamlit run demo/app.py --server.address 127.0.0.1 --server.port 8641 --browser.gatherUsageStats false
 ```
 
-Script dùng CSV gốc và scaler đã đóng băng để chuẩn hóa dữ liệu trong bộ nhớ,
-rồi suy luận với checkpoint GRU seed 42 trên `test1`–`test5`. Đối chiếu các
-dòng `MATCH` với CSV trong `results/metrics/`. Kết quả tổng tham chiếu là
-40/50 sự kiện, Event F1 0,188235, 2,822 cảnh báo giả/giờ bình thường và
-độ trễ trung bình khoảng 29,1 giây. Thêm `--session test1` để thử riêng một phiên.
+### Tạo run demo và chạy terminal
 
-### Mã nguồn thực nghiệm cuối kỳ
-
-- [Đối chứng LSTM](experiments/lstm_w30_h54/README.md) và [đối chứng USAD](experiments/usad_w30/README.md).
-- `audit_final/` chứa mã kiểm toán dùng trong các thực nghiệm. `final_verification/tools/` chứa công cụ đối chiếu dữ liệu, ngưỡng và kết quả.
-- Replay trả mã thoát khác 0 khi thiếu cấu hình, tệp benchmark không đọc được hoặc kết quả vượt sai số cho phép.
-
-Kiểm thử mã nguồn sau khi cài môi trường theo lock file:
+Demo nhanh học ba epoch trên tập con, chỉ đánh giá test1. Lấy đường dẫn run ở dòng cuối thay cho RUN_DIR.
 
 ```bash
-.venv/bin/python -B -m unittest discover -s final_verification/tests -p 'test_*.py'
-.venv/bin/python -B -m unittest discover -s experiments/lstm_w30_h54/tests -p 'test_*.py'
-.venv/bin/python -B -m unittest discover -s experiments/usad_w30/tests -p 'test_*.py'
+python demo/create_demo_run.py
+python demo/show_event.py all --run "RUN_DIR" --detail
 ```
 
-Checkpoint, score archive và log của lượt thực nghiệm cuối kỳ được lưu trong các gói bằng chứng đi kèm. Khi cần chạy lại preflight của lượt đó, dùng một checkout riêng tại mốc đã kiểm toán `8f2e35f9bc4b8e1683cc2d7fdb3616ec90567eca` với tên nhánh cục bộ `full-project` và khôi phục hồ sơ gốc theo manifest.
-
-### Tạo run demo và chạy Terminal
+### Kiểm thử và replay benchmark gốc
 
 ```bash
-if DT049_RUN="$(.venv/bin/python -B demo/create_demo_run.py)"; then
-    export DT049_RUN
-    ./show samples
-    ./show log
-    ./show result
-    ./show event
-fi
+python scripts/tests.py
+python demo/check_product.py
+python DT049_replay_GRU_readonly.py --repo .
+python final_verification/tools/replay_cli_check.py
+python scripts/check_data.py
+python scripts/replay_models.py
 ```
 
-Lệnh tạo run kiểm lại checksum, chuẩn hóa dữ liệu bằng scaler đã lưu và ghi
-mảng `.npy` vào thư mục riêng `runs/gru/<id>/data/`. GRU học với seed 42,
-tối đa 10.000 dòng mỗi phiên học/kiểm định và 3 epoch, rồi đánh giá trên
-toàn bộ `test1`. Đường dẫn run mới được in ra để các lệnh `show` dùng đúng
-checkpoint, ngưỡng và log. Mỗi bước ghi log trong cùng thư mục run.
+Mong đợi 33 + 8 + 5 + 9 kiểm thử, sáu tình huống CLI gồm năm lỗi chủ động trong bản sao tạm, GRU42 khớp đủ năm phiên. CLI ghi trạng thái tại `final_verification/evidence/replay_cli_status.json`. `check_data.py` tạo đầu vào trong `build/scratch`. `replay_models.py` suy luận chín checkpoint của ba mạng ở batch 512 và so cảnh báo với điểm gốc. Muốn đo ba lượt, đặt `DT049_TIMING=1` trước lệnh, với PowerShell dùng `$env:DT049_TIMING="1"`. Xem `build/cpu.csv`. Tốc độ và bộ nhớ phụ thuộc máy.
 
-## Demo terminal khoảng 60 giây
+### Tính lại 11 cấu hình và thống kê
 
-Trong thư mục repo trên Kali, với môi trường `.venv` và run đã chuẩn bị:
+Dùng thêm OpenCV headless và [eTaPR](https://github.com/wshw4ng/eTaPR/tree/af9e7aed35cfd160cbe0d04c8ec4c102502cb677) ngoài lock chính. Dùng Git có hỗ trợ `clone --revision`. Sau `check_data.py`, chạy một lần từ gốc.
 
 ```bash
-./show samples
-./show log
-./show result
-./show event
+python -m pip install --no-deps opencv-python-headless==4.13.0.92
+git clone --revision=af9e7aed35cfd160cbe0d04c8ec4c102502cb677 https://github.com/wshw4ng/eTaPR.git ../eTaPR
+python scripts/recalculate.py --etapr ../eTaPR
 ```
 
-| Lệnh | Thực sự làm gì? |
-| --- | --- |
-| `./show samples` | Nạp checkpoint của run, dự đoán lại 3 cửa sổ đầu tiên của train1, dài 30 mẫu và bước nhảy 5 mẫu. Hiện một tín hiệu có tên theo metadata và RMSE trên cả 79 tín hiệu; giá trị đã chuẩn hóa, không học lại. |
-| `./show log` | Đọc `train.log`, đối chiếu lịch sử CSV/JSON và SHA-256 checkpoint; không học lại. |
-| `./show result` | Đọc `evaluation.json`, đối chiếu checkpoint, ngưỡng, bảng sự kiện và bảng theo phiên; không chạy suy luận. |
-| `./show event` | Nạp `gru.pt`, dùng 79 tín hiệu HAI để tính lại RMSE quanh `test1_atk_02`, rồi đối chiếu nhãn và kết quả đã lưu. Không chạy thời gian thực. |
+Lệnh đọc điểm lưu, kiểm tra thời gian, nhãn, Q99,9 và mặt nạ. Đầu ra gồm 22 dòng chỉ số, 550 kết quả sự kiện ở kịch bản gốc, bảng theo phiên, phân tích lọc trùng và thống kê trong `build/tables`. Các chỉ số gồm AP, AUROC, FPR theo điểm, eTaPR và giây báo giả trên giờ bình thường. Khi so lịch sử, ô trống ghi NOT RUN. Xem thêm [bảng tổng hợp](docs/report/README.md).
 
-`show` dùng `.venv/bin/python`. Run mẫu được chỉ định rõ trong launcher là
-`runs/gru/20261018T114814_2e1846de`; không tự chọn run mới nhất hay đổi sang benchmark.
-Nếu thiếu file hoặc các nguồn không khớp, lệnh dừng với thông báo lỗi.
-
-Chọn một run khác bằng `--run`, hoặc đặt `DT049_RUN`. Các tùy chọn được chuyển
-nguyên vẹn tới Python. Ví dụ sau cần thay `<id>` bằng tên thư mục thực tế:
+### Tái tạo hình và chạy học bổ sung
 
 ```bash
-./show event --run runs/gru/<id> --detail
+python scripts/plot_report.py
+python scripts/plot_original.py
+python scripts/new_run.py lstm
+python scripts/new_run.py usad --etapr ../eTaPR
+python scripts/new_run.py gru
 ```
 
-`./show samples --run runs/gru/<id>` dùng train1 và giới hạn dòng trong manifest/cấu hình
-của run được chọn. Lệnh cần `models/preprocessing/scaler_metadata.json`, cấu hình
-`configs/primary_gru.yaml` và PyYAML để đọc bước nhảy huấn luyện. Các giá trị được
-tính từ checkpoint và dữ liệu của run đang chọn.
-Ba mẫu dùng cùng mô hình đã lưu, không minh họa ba lần cập nhật trọng số trong quá khứ.
+Lệnh vẽ đầu dùng bảng và lịch sử sẵn có. Lệnh thứ hai cần HAI. `recalculate.py` sinh thêm `paired_forest.png`. Ba lệnh cuối kiểm tra điều kiện trước khi học. Muốn thực sự học, thêm `--train` vào cuối lệnh của từng họ. USAD yêu cầu các CPU logic 0, 2, 4, 6 theo cấu hình gốc. LSTM và GRU sinh checkpoint mới, LSTM hiệu chuẩn trên train3. USAD chạy trong bản sao riêng và đánh giá sau khi khóa cả ba seed. Kết quả nằm dưới `build/NEW_RUN_*`. Đã kiểm tra điều kiện và chạy lại suy luận từ checkpoint, chưa chạy một vòng huấn luyện đầy đủ qua các lệnh mới này.
 
-`--detail` hiện thêm thông tin run/checkpoint; với lệnh đánh giá còn có metric,
-ngưỡng, đỉnh RMSE và thông tin đối chiếu.
-Lời thoại và checklist nằm trong [hướng dẫn giữa kỳ](docs/HUONG_DAN_GIUA_KY.md).
+Các đường học GRU có nhãn **NEW_RUN** đến từ lượt học bổ sung của đợt kiểm chứng trước. Lịch sử từng epoch của GRU gốc chưa tìm thấy. Các tệp lịch sử LSTM và USAD là bản gốc. Các chỉ mục lịch sử có thể nhắc tới log nội bộ và tệp phục hồi không cần cho replay. Dùng [manifest bản này](release.sha256) để kiểm gói.
 
-## Điều kiện để chạy
+## Nguồn và quyền sử dụng
 
-**Clone GitHub không cung cấp sẵn dữ liệu HAI hoặc run demo.** `.gitignore` loại
-`data/source/`, `data/raw/`, `data/processed/`, `results/logs/` và `runs/gru/`.
-Có thể tạo run mới theo các lệnh trên. Khi dùng lại run đã chạy trên Kali, cần
-giữ cả dữ liệu mà `data_manifest.json` trỏ tới.
-
-Nếu chưa có môi trường, tạo `.venv` và cài các phiên bản trong lock file:
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-lock.txt
-```
-
-Nếu `.venv` đã chạy được thì giữ nguyên. Demo terminal cần NumPy, PyTorch và PyYAML;
-các lệnh `./show` không mở Streamlit và không tự huấn luyện.
-
-## Dữ liệu HAI 21.03
-
-Nguồn công khai: [icsdataset/hai](https://github.com/icsdataset/hai), thư mục
-[`hai-21.03`](https://github.com/icsdataset/hai/tree/master/hai-21.03).
-Metadata dự án ghi checkout nguồn tại commit `2a814cebc9a66b06c9e5cd545e2d72e65d383737`.
-Tải đúng phiên bản, giữ các file CSV nén gốc:
-
-```text
-data/source/hai_repo/hai-21.03/
-  train1.csv.gz  train2.csv.gz  train3.csv.gz
-  test1.csv.gz   test2.csv.gz   test3.csv.gz   test4.csv.gz   test5.csv.gz
-data/processed/hai_21_03/
-  train{1,2,3}_features.npy      train{1,2,3}_timestamps.npy
-  final_test/test{1..5}_{features,timestamps,attack,attack_P1,attack_P2,attack_P3}.npy
-```
-
-Đây là ký hiệu gộp tên file. Features có dạng `(N, 79)`, `float32`; thời gian
-liên tục từng giây. Nhãn `attack` không được đưa vào đầu vào GRU.
-Scaler được học bằng train1+train2; train3 dùng kiểm định/chọn ngưỡng;
-test1–test5 chỉ biến đổi bằng scaler đã lưu, không fit lại.
-
-Mã chuẩn bị dữ liệu nằm ở `src/preprocess.py`, `src/preprocess_test.py` và
-`demo/be/gru_runtime.py`. `preprocess.py` có ghi lại scaler, nên không chạy nó
-chỉ để xem demo hoặc trên bộ artifact đang cần bảo toàn. Chuẩn bị dữ liệu từ
-đầu là công việc riêng; tải CSV không tự tạo ra checkpoint hay run mẫu.
-
-Một run cần có `settings.json`, `training.json`, `training_history.csv`,
-`train.log`, `gru.pt`, `evaluation.json`, `per_session.csv`, `attack_events.csv`
-và `data_manifest.json`. Manifest chứa đường dẫn `.npy` thực tế; nếu chuyển máy
-phải chuẩn bị đúng các đường dẫn đó. Nếu có `scores_test1.npz`, script còn đối
-chiếu RMSE tính lại với scores đã lưu; không dùng file này thay cho suy luận.
-
-## Demo nhanh và benchmark là hai thí nghiệm khác nhau
-
-| | Run demo mẫu | Benchmark chính thức |
-| --- | --- | --- |
-| Dữ liệu học/kiểm định | Tối đa 10.000 dòng mỗi phiên | Cấu hình nghiên cứu đã lưu |
-| Huấn luyện | 3 epoch | Cấu hình trong `models/primary/gru_metadata.json` |
-| Kiểm thử | test1 đầy đủ | test1–test5, 50 sự kiện |
-| Checkpoint | `runs/gru/<id>/gru.pt` | `models/primary/gru_w30_seed42.pt` |
-| Ngưỡng seed 42 | Khoảng 1.605896 trong run mẫu | Khoảng 1.058582 |
-| Cảnh báo khớp nhãn | 5/5 trong run mẫu | 40/50 trong CSV chính thức |
-
-Kết quả demo phụ thuộc vào run được chọn. Dùng `./show result --detail` để
-xem Event F1 và cảnh báo giả ngoài số sự kiện khớp nhãn. Các chỉ số benchmark
-nằm trong `results/metrics/final_test_summary.csv` và các CSV liên quan.
-
-DT049 dùng GRU để dự báo tín hiệu HAI và đánh giá khả năng phát hiện bất thường
-so với hai baseline Persistence và Ridge. Bài báo Kuchař & Fujdiak (2025)
-là tài liệu nền về phát hiện bất thường trong công nghiệp. Bài báo đánh giá
-phân loại bốn trạng thái trên một bộ dữ liệu robot riêng.
-
-## Kiểm tra
-
-```bash
-.venv/bin/python -B -m unittest discover -s tests -p 'test_*.py' -v
-.venv/bin/python -B demo/check_product.py
-```
-
-Kiểm thử terminal dùng dữ liệu tổng hợp và trọng số kiểm thử để kiểm tra lỗi,
-phép tính RMSE và tính chỉ đọc. Dùng lệnh đối chiếu benchmark ở trên để kiểm tra
-checkpoint với dữ liệu HAI thật.
-
-Dashboard vẫn khởi động bằng `bash demo/run_dashboard.sh` khi cần tra cứu;
-không cần mở trong buổi demo terminal.
+- HAI do nhóm HAI tại National Security Research Institute công bố. Xem [nguồn, trích dẫn và giấy phép](https://github.com/icsdataset/hai/blob/2a814cebc9a66b06c9e5cd545e2d72e65d383737/README.md#license). Dữ liệu phái sinh từ HAI trong dự án giữ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). DT049 chọn phiên và tín hiệu, chuẩn hóa, căn chỉnh thời gian và nhãn, tính điểm, thống kê và vẽ lại. Không phân phối tám bản ghi thô.
+- [USAD, Audibert và cộng sự, 2020](https://doi.org/10.1145/3394486.3403392) là cơ sở mô hình tái tạo. Thư viện và tài liệu tham khảo giữ giấy phép tương ứng. Các bảng khảo sát là phần tổng hợp của sinh viên. Không kèm PDF bài báo. Liên hệ chủ repo về quyền tái sử dụng mã, ảnh và checkpoint của sinh viên khi chưa có giấy phép riêng.

@@ -1,0 +1,5 @@
+﻿Tài liệu,Hướng giải quyết,Liên hệ với DT049
+[6] Audibert và cs. (2020),USAD dùng autoencoder huấn luyện đối kháng để phát hiện sai lệch tái tạo.,Đối chứng khác họ phương pháp dự báo.
+[7] Lightweight LSTM-VAE (2022),"Kiến trúc LSTM-VAE nhẹ, thực nghiệm trên SWaT.","Cần đo độ phức tạp, bộ nhớ, thời gian."
+[8] Comparative Study (2023),"So sánh InterFusion, RANSynCoder, GDN, LSTM-ED và USAD trên SWaT/HAI.",Cơ sở chọn mô hình và đo chi phí cùng giao thức.
+[9] Hwang và cs. (2022),Đề xuất eTaPR để phản ánh đặc thù sự kiện chuỗi thời gian.,Đối chiếu Event F1 tự định nghĩa với eTaPR.

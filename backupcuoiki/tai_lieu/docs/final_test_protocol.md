@@ -4,8 +4,8 @@
 **Target Dataset**: Official HAI 21.03 Testbed (`test1.csv.gz` through `test5.csv.gz`)  
 **Protocol Version**: 1.0.0  
 **Development Freeze Commit**: `6ce11fb8bcb682c10e125219d0b964f394b8a5d2`  
-**Freeze Manifest**: [`results/audit/pretest_freeze_manifest.json`](file:///home/kali/DT049/results/audit/pretest_freeze_manifest.json)  
-**Configuration**: [`configs/final_evaluation.yaml`](file:///home/kali/DT049/configs/final_evaluation.yaml)  
+**Freeze Manifest**: [`results/audit/pretest_freeze_manifest.json`](../../../results/audit/pretest_freeze_manifest.json)  
+**Configuration**: [`configs/final_evaluation.yaml`](../../../configs/final_evaluation.yaml)  
 
 ---
 

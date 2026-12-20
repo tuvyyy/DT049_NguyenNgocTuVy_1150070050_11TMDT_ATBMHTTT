@@ -1,0 +1,6 @@
+﻿Tập,Tệp,Số dòng thô,Tỷ trọng
+Train,"train1, train2",442.802,"33,45%"
+Validation,train3,478.801,"36,17%"
+Test,test1–test5,402.005,"30,37%"
+Tổng,8 tệp,1.323.608,100%
+Test sau tạo cửa sổ W=30,401.855 target được chấm,401.855,—

@@ -1,0 +1,4 @@
+﻿seed,metric,gru_only,lstm_only,jointly_detected,p_exact_two_sided,p_holm_three_seed_pairs
+42,event_detection_status,2,4,38,0.6875,1.0
+43,event_detection_status,1,2,38,1.0,1.0
+44,event_detection_status,1,1,40,1.0,1.0

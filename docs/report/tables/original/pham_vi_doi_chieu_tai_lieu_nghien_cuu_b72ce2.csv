@@ -1,0 +1,8 @@
+﻿Nguồn,Mức tiếp cận,Phần đã đối chiếu
+[1],Toàn văn đối chiếu,Bảng 4 và phần thảo luận theo ba kịch bản.
+[2],Tóm tắt và metadata,RNN + CUSUM trên SWaT. Các thông số chi tiết còn mở.
+[3],"Tóm tắt, metadata và trích đoạn","GRU, đồ thị và attention. Kiểm tra thêm split và ngưỡng."
+[4]–[8],Toàn văn đối chiếu,"Ngưỡng validation, mô hình hồi tiếp, tái tạo và phương pháp so sánh."
+[9],"Tóm tắt, metadata và mã tác giả",Đã đối chiếu tham số và chạy revision mã eTaPR.
+[10]–[12],Bài dataset và metadata,Dùng xác định testbed và phiên bản khi trích số.
+[16]–[20],Toàn văn đối chiếu,"Dự báo, tái tạo, quy tắc ngưỡng và metric theo khoảng."

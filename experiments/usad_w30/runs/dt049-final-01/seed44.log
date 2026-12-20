@@ -1,0 +1,4 @@
+seed=44 epoch=1 validation=0.268817530 seconds=16.83
+seed=44 epoch=2 validation=0.508202935 seconds=16.46
+seed=44 epoch=3 validation=13965.606136847 seconds=17.02
+seed=44 epoch=4 validation=1804179.454944911 seconds=15.82

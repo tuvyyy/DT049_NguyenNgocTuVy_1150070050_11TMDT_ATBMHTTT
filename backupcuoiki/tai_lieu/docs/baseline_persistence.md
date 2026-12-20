@@ -94,7 +94,7 @@ Both Development Training and Normal Validation exhibit tight, right-skewed scor
 
 The validation Q99.9 score ($1.680523$) differs from the training Q99.9 score ($1.675494$) by only **0.30%**, demonstrating that normal operating dynamics remained highly stationary between the July and August recording campaigns.
 
-![Score Distributions](../results/figures/baseline_persistence/fig_01_score_distribution_comparison.png)
+![Score Distributions](../../../results/figures/baseline_persistence/fig_01_score_distribution_comparison.png)
 
 ---
 
@@ -119,7 +119,7 @@ Calibration on `train3` normal validation yields the following operating perform
 3. **Sensitivity Upper Bound (Q99.99)**:
    - At $\theta = 1.866531$, the false-alarm rate drops to **0.308 events/hour** (roughly one false alarm every 3.25 hours, or $0.36$ alarm seconds/hour).
 
-![Validation Timeline](../results/figures/baseline_persistence/fig_02_validation_score_timeline.png)
+![Validation Timeline](../../../results/figures/baseline_persistence/fig_02_validation_score_timeline.png)
 
 ---
 
@@ -138,7 +138,7 @@ Examining contiguous alarm runs reveals the temporal structure of normal baselin
 - Out of 471 alarm events on validation data, **463 events (98.3%) are exactly 1 second long** (isolated single-sample step spikes). Only 8 events persist for 2 seconds, and zero events exceed 3 seconds.
 - This demonstrates that persistence false alarms are fundamentally transient step-discontinuity spikes (jitter/noise) rather than sustained anomalous trajectories. Future temporal smoothing or persistence persistence filters (e.g. minimum event duration $\ge 3$s) could suppress nearly 100% of these normal false alarms, though no such filtering is applied to this baseline.
 
-![Alarm Durations](../results/figures/baseline_persistence/fig_03_false_alarm_event_durations.png)
+![Alarm Durations](../../../results/figures/baseline_persistence/fig_03_false_alarm_event_durations.png)
 
 ---
 
@@ -166,7 +166,7 @@ Residual dynamics are dominated by:
 
 In contrast, slower thermal and hydraulic processes in P1 (Boiler) and P3 (Water Treatment) have substantially smaller one-step residuals under normal operation.
 
-![Top Residual Contributors](../results/figures/baseline_persistence/fig_04_top_residual_contributors.png)
+![Top Residual Contributors](../../../results/figures/baseline_persistence/fig_04_top_residual_contributors.png)
 
 ---
 

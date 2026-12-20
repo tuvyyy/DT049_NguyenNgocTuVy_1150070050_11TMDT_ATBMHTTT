@@ -37,7 +37,7 @@ Consequently:
 
 ## 3. Processed File Manifest
 
-Generated arrays are stored under [`data/processed/hai_21_03/`](file:///home/kali/DT049/data/processed/hai_21_03/) and tracked via [`results/audit/hai_21_03_preprocessing_manifest.csv`](file:///home/kali/DT049/results/audit/hai_21_03_preprocessing_manifest.csv):
+Generated arrays are stored under [`data/processed/hai_21_03/`](../../../results/audit/hai_21_03_preprocessing_manifest.csv) and tracked via [`results/audit/hai_21_03_preprocessing_manifest.csv`](../../../results/audit/hai_21_03_preprocessing_manifest.csv):
 
 | Processed File | Source File | Shape | Dtype | Size on Disk | SHA256 Hash |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -49,15 +49,15 @@ Generated arrays are stored under [`data/processed/hai_21_03/`](file:///home/kal
 | `train3_timestamps.npy`| `train3.csv.gz` | `(478801,)` | `datetime64[s]`| 3,830,536 B | `0084ca3e3255eea51b0e289e6197c8c15435667bcbf12c797d7390edaf72f2a1` |
 
 - **Scaler Reproducibility Artifacts**:
-  - [`models/preprocessing/scaler.joblib`](file:///home/kali/DT049/models/preprocessing/scaler.joblib): Serialized `StandardScaler`.
-  - [`models/preprocessing/scaler_metadata.json`](file:///home/kali/DT049/models/preprocessing/scaler_metadata.json): Complete machine- and human-readable metadata record.
-  - [`configs/preprocessing.yaml`](file:///home/kali/DT049/configs/preprocessing.yaml): Declarative configuration.
+  - [`models/preprocessing/scaler.joblib`](../../../models/preprocessing/scaler.joblib): Serialized `StandardScaler`.
+  - [`models/preprocessing/scaler_metadata.json`](../../../models/preprocessing/scaler_metadata.json): Complete machine- and human-readable metadata record.
+  - [`configs/preprocessing.yaml`](../../../configs/preprocessing.yaml): Declarative configuration.
 
 ---
 
 ## 4. Windowing Infrastructure & Boundary Protection
 
-The windowing framework is implemented in [`src/window_dataset.py`](file:///home/kali/DT049/src/window_dataset.py).
+The windowing framework is implemented in [`src/window_dataset.py`](../../../src/gru_dataset.py).
 
 ### Sequence-to-Next-Step Formulation
 For input window length $W$ and stride $S = 1$:

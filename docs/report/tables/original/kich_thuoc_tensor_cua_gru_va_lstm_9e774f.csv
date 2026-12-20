@@ -1,0 +1,10 @@
+﻿Thành phần,Kích thước,Vai trò
+GRU – Input,B × 30 × 79,"Cửa sổ 30 bước lịch sử, 79 tín hiệu"
+GRU – recurrent,"1 tầng, hidden=64; B × 30 × 64",Mã hóa phụ thuộc thời gian bằng cổng reset/update
+GRU – trạng thái cuối,B × 64,Lấy trạng thái cuối làm biểu diễn cửa sổ
+GRU – Linear/output,64 → 79; B × 79,Dự báo vector tín hiệu tiếp theo
+LSTM – Input,B × 30 × 79,Dùng cùng thứ tự 79 feature và W=30
+LSTM – recurrent,"1 tầng, một hướng, hidden=54",Batch-first; dropout=0; h0/c0 khởi tạo 0 cho mỗi cửa sổ
+LSTM – trạng thái cuối,h_n[-1]: B × 54,Lấy hidden state cuối của tầng cuối
+LSTM – Linear/output,54 → 79; B × 79,Dự báo vector tín hiệu tiếp theo
+Số tham số,GRU 32.975; LSTM 33.505,"LSTM cao hơn 1,61%; so sánh gần ngân sách tham số"

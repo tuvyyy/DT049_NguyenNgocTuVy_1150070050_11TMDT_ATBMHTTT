@@ -145,14 +145,14 @@ An attack event was algorithmically identified as a contiguous positive run (`at
 ## 6. Audit Execution Telemetry
 
 - **Script**: `src/audit_dataset.py`
-- **Python Version**: 3.14.7 (`/home/kali/DT049/.venv/bin/python`)
+- **Python Version**: 3.14.7 (`./.venv/bin/python`)
 - **Execution Strategy**: Sequential chunked streaming (`chunksize=100,000`)
 - **Peak Process Memory**: **270.62 MB** (measured via `psutil`, well within the 4 GB RAM VM budget)
 - **Execution Time**: ~9.5 seconds
 
 ### Audit Artifacts Generated
-1. [`results/audit/hai_21_03_file_summary.csv`](file:///home/kali/DT049/results/audit/hai_21_03_file_summary.csv): Full metadata and integrity metrics per file.
-2. [`results/audit/hai_21_03_column_summary.csv`](file:///home/kali/DT049/results/audit/hai_21_03_column_summary.csv): Detailed per-column, per-file statistics.
-3. [`results/audit/hai_21_03_attack_events.csv`](file:///home/kali/DT049/results/audit/hai_21_03_attack_events.csv): Complete list of all 50 attack events with start/end timestamps, sample counts, and affected subsystems.
-4. [`results/audit/hai_21_03_audit.json`](file:///home/kali/DT049/results/audit/hai_21_03_audit.json): Structured JSON payload for automated verification pipelines.
-5. [`results/audit/hai_21_03_audit.log`](file:///home/kali/DT049/results/audit/hai_21_03_audit.log): Execution log detailing progress and diagnostics.
+1. [`results/audit/hai_21_03_file_summary.csv`](../../../results/audit/hai_21_03_file_summary.csv): Full metadata and integrity metrics per file.
+2. [`results/audit/hai_21_03_column_summary.csv`](../../../results/audit/hai_21_03_column_summary.csv): Detailed per-column, per-file statistics.
+3. [`results/audit/hai_21_03_attack_events.csv`](../../../results/audit/hai_21_03_attack_events.csv): Complete list of all 50 attack events with start/end timestamps, sample counts, and affected subsystems.
+4. [`results/audit/hai_21_03_audit.json`](../../../results/audit/hai_21_03_audit.json): Structured JSON payload for automated verification pipelines.
+5. [`results/audit/hai_21_03_audit.log`](../../../results/audit/hai_21_03_audit.log): Execution log detailing progress and diagnostics.

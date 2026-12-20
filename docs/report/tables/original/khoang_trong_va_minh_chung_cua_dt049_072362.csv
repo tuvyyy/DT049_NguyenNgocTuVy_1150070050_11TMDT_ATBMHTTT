@@ -1,0 +1,8 @@
+﻿Vấn đề,Cách tiếp cận DT049,Minh chứng
+Phụ thuộc thời gian,GRU và LSTM dự báo một bước; khảo sát W=10/30/60 cho GRU,RMSE validation; checkpoint và history
+Đánh giá công bằng,"Tách phiên, scaler train-only, khóa Q99.9 trên train3","Config, scaler, manifest, thresholds/frozen.json"
+Hiệu quả vận hành,"Event Precision/Recall/F1, FA/h, delay, Point FPR/AP","CSV theo mô hình, seed và phiên"
+Độ ổn định,Ba seed GRU và ba seed LSTM,"Training history, checkpoint, bảng seed"
+Chồng lặp dữ liệu,Audit exact-match và phân tích độ nhạy theo cửa sổ,43.202 hàng thô trùng; 43.202 cửa sổ loại ở sensitivity
+Tổng quát hóa,Cần campaign/phiên độc lập hoặc bộ ICS khác,Chưa có kết quả
+Ý nghĩa thống kê,"Bootstrap ghép cặp theo năm phiên, hậu kiểm",3.125 lượt; CI còn hạn chế do chỉ năm phiên

@@ -1,0 +1,19 @@
+{
+  "run_id": "NEW_RUN_42",
+  "config_sha256": "deca25efd3fc0bacdbee973b27799c56b18dd1850ba3fe9a25e0c9eaef279068",
+  "checkpoint_sha256": "102e5c7a2e63b77eb5857ca9953f74d54b7e955a56eeab99f60c3dfd26d0fc2d",
+  "script_sha256": "85375ee6e08e81690b6fee850f78309125e98e95625a3fb8c871206c87559e30",
+  "git": "6de77e50cba8aa392e30df486faa2c8ca82639a4",
+  "result": {
+    "window_size": 30,
+    "seed": 42,
+    "best_epoch": 27,
+    "stop_epoch": 32,
+    "stop_reason": "early_stopping",
+    "total_epochs": 32,
+    "best_val_rmse_s5": 0.22597168154485806,
+    "run_duration_seconds": 1035.78,
+    "train_time_total_seconds": 760.93,
+    "val_time_total_seconds": 274.59
+  }
+}

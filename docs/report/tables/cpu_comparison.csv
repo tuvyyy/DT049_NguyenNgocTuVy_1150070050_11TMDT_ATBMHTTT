@@ -1,0 +1,37 @@
+﻿model_id,metric,original,measured,delta,status,scope,checkpoint_sha256
+gru_seed42,seconds,19.706988300000376,16.62979499999983,-3.0771933000005447,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",48013cdb36a7490330ba615874399ff21f0a2c3f9b5f7f6edc756168233e2c3d
+gru_seed42,targets_s,20391.497365429113,24164.759697879865,3773.2623324507513,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",48013cdb36a7490330ba615874399ff21f0a2c3f9b5f7f6edc756168233e2c3d
+gru_seed42,single_ms,0.847189843796059,1.1226484375015389,0.27545859370547987,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",48013cdb36a7490330ba615874399ff21f0a2c3f9b5f7f6edc756168233e2c3d
+gru_seed42,rss_peak_MiB,536.41015625,368.7265625,-167.68359375,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",48013cdb36a7490330ba615874399ff21f0a2c3f9b5f7f6edc756168233e2c3d
+lstm_seed42,seconds,9.56593889999931,12.566223700000137,3.000284800000827,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",b8f26c2efdf2b889ecb1a8f5a74db64bcc9eebd90c1a407b606b035378540c30
+lstm_seed42,targets_s,42008.944882559204,31978.97869667843,-10029.966185880774,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",b8f26c2efdf2b889ecb1a8f5a74db64bcc9eebd90c1a407b606b035378540c30
+lstm_seed42,single_ms,0.29809531253022215,0.5588398437517128,0.26074453122149066,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",b8f26c2efdf2b889ecb1a8f5a74db64bcc9eebd90c1a407b606b035378540c30
+lstm_seed42,rss_peak_MiB,548.55859375,364.58984375,-183.96875,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",b8f26c2efdf2b889ecb1a8f5a74db64bcc9eebd90c1a407b606b035378540c30
+usad_seed42,seconds,,8.72257189999982,,PASS,Không có mốc USAD cũ,50c8f71e5e4bb8a1f1aa8a23b672e4a683bcf42745688ad532597af5bc39f487
+usad_seed42,targets_s,,46070.7007757664,,PASS,Không có mốc USAD cũ,50c8f71e5e4bb8a1f1aa8a23b672e4a683bcf42745688ad532597af5bc39f487
+usad_seed42,single_ms,,0.6418312500002799,,PASS,Không có mốc USAD cũ,50c8f71e5e4bb8a1f1aa8a23b672e4a683bcf42745688ad532597af5bc39f487
+usad_seed42,rss_peak_MiB,,376.40234375,,PASS,Không có mốc USAD cũ,50c8f71e5e4bb8a1f1aa8a23b672e4a683bcf42745688ad532597af5bc39f487
+lstm_seed43,seconds,12.366696600001887,14.62574399999994,2.259047399998053,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",1383fff951df78caa7416d610f5abe6dc3e5b0bf929e1f720f5ee380fb9ae2ab
+lstm_seed43,targets_s,32494.93482357598,27475.86721058441,-5019.06761299157,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",1383fff951df78caa7416d610f5abe6dc3e5b0bf929e1f720f5ee380fb9ae2ab
+lstm_seed43,single_ms,0.45628203127989764,0.6356289062523501,0.1793468749724525,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",1383fff951df78caa7416d610f5abe6dc3e5b0bf929e1f720f5ee380fb9ae2ab
+lstm_seed43,rss_peak_MiB,546.48828125,364.3125,-182.17578125,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",1383fff951df78caa7416d610f5abe6dc3e5b0bf929e1f720f5ee380fb9ae2ab
+usad_seed43,seconds,,10.145216299999902,,PASS,Không có mốc USAD cũ,9980b5b54319333d3064d575e0b87052731c4b87eaf223dab52551c59f99b00d
+usad_seed43,targets_s,,39610.29396682295,,PASS,Không có mốc USAD cũ,9980b5b54319333d3064d575e0b87052731c4b87eaf223dab52551c59f99b00d
+usad_seed43,single_ms,,0.7246976562491625,,PASS,Không có mốc USAD cũ,9980b5b54319333d3064d575e0b87052731c4b87eaf223dab52551c59f99b00d
+usad_seed43,rss_peak_MiB,,376.3359375,,PASS,Không có mốc USAD cũ,9980b5b54319333d3064d575e0b87052731c4b87eaf223dab52551c59f99b00d
+gru_seed43,seconds,11.503201599996828,15.226014899999882,3.722813300003054,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",ac4bfb705c5dd28e114d32b7a9bc654dc2acc7875180f86f06c7661780d7c75c
+gru_seed43,targets_s,34934.18736572528,26392.65774001069,-8541.52962571459,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",ac4bfb705c5dd28e114d32b7a9bc654dc2acc7875180f86f06c7661780d7c75c
+gru_seed43,single_ms,0.6773921874696498,0.9360562500013714,0.2586640625317216,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",ac4bfb705c5dd28e114d32b7a9bc654dc2acc7875180f86f06c7661780d7c75c
+gru_seed43,rss_peak_MiB,538.203125,368.57421875,-169.62890625,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",ac4bfb705c5dd28e114d32b7a9bc654dc2acc7875180f86f06c7661780d7c75c
+usad_seed44,seconds,,8.804815199999666,,PASS,Không có mốc USAD cũ,5c7ab3f951c826d5baeeda315c386f82063a116c747e8142de1fcaf5cf28b3df
+usad_seed44,targets_s,,45640.367329914574,,PASS,Không có mốc USAD cũ,5c7ab3f951c826d5baeeda315c386f82063a116c747e8142de1fcaf5cf28b3df
+usad_seed44,single_ms,,0.5752140625006064,,PASS,Không có mốc USAD cũ,5c7ab3f951c826d5baeeda315c386f82063a116c747e8142de1fcaf5cf28b3df
+usad_seed44,rss_peak_MiB,,376.32421875,,PASS,Không có mốc USAD cũ,5c7ab3f951c826d5baeeda315c386f82063a116c747e8142de1fcaf5cf28b3df
+gru_seed44,seconds,10.40902659999847,15.370288600000094,4.961262000001625,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",34443577a9a3a91f2dbeddbb35481c9e1610f3e8d0f40fb360a67af960e3c660
+gru_seed44,targets_s,38606.395721964924,26144.92222351619,-12461.473498448733,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",34443577a9a3a91f2dbeddbb35481c9e1610f3e8d0f40fb360a67af960e3c660
+gru_seed44,single_ms,0.6534460937359654,0.9184296874984454,0.26498359376248004,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",34443577a9a3a91f2dbeddbb35481c9e1610f3e8d0f40fb360a67af960e3c660
+gru_seed44,rss_peak_MiB,537.4453125,368.57421875,-168.87109375,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",34443577a9a3a91f2dbeddbb35481c9e1610f3e8d0f40fb360a67af960e3c660
+lstm_seed44,seconds,12.920132999999623,11.743879600000128,-1.1762533999994957,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",f575bda1d5b91f068d19a463c0f8dfef5481d1c49a896a98503eefe48aba6de3
+lstm_seed44,targets_s,31103.00799535204,34218.24930834574,3115.2413129936976,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",f575bda1d5b91f068d19a463c0f8dfef5481d1c49a896a98503eefe48aba6de3
+lstm_seed44,single_ms,0.4565015624962143,0.5901687500013963,0.13366718750518203,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",f575bda1d5b91f068d19a463c0f8dfef5481d1c49a896a98503eefe48aba6de3
+lstm_seed44,rss_peak_MiB,545.0703125,364.546875,-180.5234375,PASS,"Đo mới. Chỉ mô tả, khác cách gom batch.",f575bda1d5b91f068d19a463c0f8dfef5481d1c49a896a98503eefe48aba6de3

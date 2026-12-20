@@ -20,8 +20,8 @@ This document records the exact computational environment, hardware constraints,
 ## 2. Python Runtime & Virtual Environment
 
 - **Python Version**: `3.14.7`
-- **Virtual Environment Path**: `/home/kali/DT049/.venv`
-- **Lockfile**: [`requirements-lock.txt`](../requirements-lock.txt)
+- **Virtual Environment Path**: `./.venv`
+- **Lockfile**: [`requirements-lock.txt`](../../../requirements-lock.txt)
 
 ### Core Dependency Versions
 
@@ -62,7 +62,7 @@ The interactive demonstration runs locally without network egress:
 
 ```bash
 # Activation & launch command
-cd /home/kali/DT049
+cd .
 source .venv/bin/activate
 streamlit run demo/app.py --server.address 127.0.0.1 --server.port 8501
 ```

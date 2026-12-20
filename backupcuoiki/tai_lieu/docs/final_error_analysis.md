@@ -2,8 +2,8 @@
 
 **Document Version:** 1.0  
 **Status:** Completed & Frozen Supplementary Post-Test Analysis  
-**Repository State:** Frozen at Git Tag [`dt049-final-test-v1`](file:///home/kali/DT049) (`331cc07cb72b8b3f30a64bbe7af52248bd0cd9ba`)  
-**Upstream Evaluation Protocol:** [`docs/final_test_protocol.md`](file:///home/kali/DT049/docs/final_test_protocol.md)  
+**Repository State:** Frozen at Git Tag [`dt049-final-test-v1`](../../../README.md) (`331cc07cb72b8b3f30a64bbe7af52248bd0cd9ba`)  
+**Upstream Evaluation Protocol:** [`docs/final_test_protocol.md`](final_test_protocol.md)  
 **Execution Timestamp:** 2026-10-03  
 
 ---
@@ -31,7 +31,7 @@ Across the 5 official test sessions, exactly **50 ground-truth attack events** o
 > Physical mechanisms are not inferred solely from process labels. Rather, subsystem labels designate the target boundary within the plant telemetry.
 
 ### 1.2 Subsystem Detection Breakdown
-The detection counts, misses, and recall rates across all detectors are summarized below (persisted in [`results/metrics/final_error_analysis_by_process.csv`](file:///home/kali/DT049/results/metrics/final_error_analysis_by_process.csv)):
+The detection counts, misses, and recall rates across all detectors are summarized below (persisted in [`results/metrics/final_error_analysis_by_process.csv`](../../../results/metrics/final_error_analysis_by_process.csv)):
 
 | Model ID | Model Name | Subsystem / Process Group | Evaluable Attacks ($N$) | Detected ($TP$) | Missed ($FN$) | Event Recall |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -87,7 +87,7 @@ In the initial test summary report, the unconditional median detection delay was
 This unconditional comparison is subject to severe **selection bias (survival bias)**: Ridge detected 35 attacks, which were heavily weighted toward abrupt, instantaneous transients with zero or near-zero detection delay. GRU detected 40 attacks, successfully uncovering 9 additional attacks that Ridge missed completely—many of which were slow-developing transients with naturally larger onset delays.
 
 ### 2.1 Paired Delay Evaluation
-To eliminate selection bias, we restrict evaluation to the exact subset of attacks detected by **both** models in each pair (persisted in [`results/metrics/final_common_detected_delay.csv`](file:///home/kali/DT049/results/metrics/final_common_detected_delay.csv)):
+To eliminate selection bias, we restrict evaluation to the exact subset of attacks detected by **both** models in each pair (persisted in [`results/metrics/final_common_detected_delay.csv`](../../../results/metrics/final_common_detected_delay.csv)):
 
 | Model Pair ($A$ vs $B$) | Common Detected Attacks ($N$) | Model $A$ Mean Delay | Model $A$ Median Delay | Model $B$ Mean Delay | Model $B$ Median Delay | Mean Paired Diff ($B - A$) | Median Paired Diff ($B - A$) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -104,7 +104,7 @@ To eliminate selection bias, we restrict evaluation to the exact subset of attac
 
 ## 3. Factual Characteristics of Missed Attacks (GRU Seed 42)
 
-Canonical GRU seed 42 missed exactly 10 of the 50 evaluable attacks (persisted in [`results/metrics/final_missed_attack_analysis.csv`](file:///home/kali/DT049/results/metrics/final_missed_attack_analysis.csv)). Rather than speculating on unverified causal theories (e.g., closed-loop compensation), we document the factual telemetry and residual metrics:
+Canonical GRU seed 42 missed exactly 10 of the 50 evaluable attacks (persisted in [`results/metrics/final_missed_attack_analysis.csv`](../../../results/metrics/final_missed_attack_analysis.csv)). Rather than speculating on unverified causal theories (e.g., closed-loop compensation), we document the factual telemetry and residual metrics:
 
 | Attack Event ID | Session | Duration | Process Set | Peak GRU Score | Frozen Thresh $\theta^*$ | Score / $\theta^*$ Ratio | Ridge Det? | Persist Det? | Nearest Alarm Before | Nearest Alarm After | Factual Telemetry & Residual Observation |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -177,7 +177,7 @@ A critical operational distinction emerges when comparing discrete false alarm f
 
 ## 6. Sensitivity Analysis across Operating Points ($Q_{99.5}, Q_{99.9}, Q_{99.99}$)
 
-The full suite of sensitivity metrics across all three predetermined operating points is presented below (persisted in [`results/metrics/final_test_sensitivity_complete.csv`](file:///home/kali/DT049/results/metrics/final_test_sensitivity_complete.csv)):
+The full suite of sensitivity metrics across all three predetermined operating points is presented below (persisted in [`results/metrics/final_test_sensitivity_complete.csv`](../../../results/metrics/final_test_sensitivity_complete.csv)):
 
 | Model ID | Operating Point | Threshold $\theta^*$ | $TP$ | $FN$ | $FP_{ev}$ | Event Prec | Event Rec | Event F1 | Normal FA ev/h | FP Alarm s/h | Point FPR | Median Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -206,30 +206,30 @@ The full suite of sensitivity metrics across all three predetermined operating p
 
 ## 7. Representative Cases: Telemetry & Residual Trajectories
 
-Four representative attack cases were analyzed and visualized under [`results/figures/error_analysis/`](file:///home/kali/DT049/results/figures/error_analysis/):
+Four representative attack cases were analyzed and visualized under [`results/figures/error_analysis/`](../../../results/figures/error_analysis):
 
 ### Case 1: Detected by All Models (`test1_atk_04`)
 - **Subsystem:** P2 (Pumping/Storage), Duration: $60\text{ seconds}$
 - **Detection Delays:** Persistence: $0.0\text{s}$, Ridge: $0.0\text{s}$, GRU seed 42: $0.0\text{s}$
 - **Telemetry Observation:** Immediate, sharp deviation in pump discharge and valve position sensors. All models exceeded their respective thresholds instantaneously at $t=0\text{s}$.
-- **Figure:** [`fig_ea_06_case_all_detected.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_06_case_all_detected.png)
+- **Figure:** [`fig_ea_06_case_all_detected.png`](../../../results/figures/error_analysis/fig_ea_06_case_all_detected.png)
 
 ### Case 2: GRU-Only Detection (`test1_atk_02`)
 - **Subsystem:** P1 (Water Treatment), Duration: $240\text{ seconds}$
 - **Detection Delays:** Persistence: Missed, Ridge: Missed, GRU seed 42: Detected ($84.0\text{s}$)
 - **Telemetry Observation:** A gradual, cumulative drift in water tank level and pressure. 1-step linear predictors (Persistence and Ridge) adjusted locally to the slow drift and remained below threshold ($1.68$ and $1.40$). GRU accumulated the 30-second temporal trajectory, driving its RMSE score above $\theta^* = 1.0586$ at $t=84\text{s}$.
-- **Figure:** [`fig_ea_07_case_gru_only.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_07_case_gru_only.png)
+- **Figure:** [`fig_ea_07_case_gru_only.png`](../../../results/figures/error_analysis/fig_ea_07_case_gru_only.png)
 
 ### Case 3: Missed by All Models (`test2_atk_06`)
 - **Subsystem:** P1, Duration: $256\text{ seconds}$
 - **Telemetry Observation:** Subtle manipulation of flow control parameters. Sensor deviations remained entirely within the envelope of normal operating variance. GRU score peaked at $0.8848$ ($83.6\%$ of threshold).
-- **Figure:** [`fig_ea_08_case_all_missed.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_08_case_all_missed.png)
+- **Figure:** [`fig_ea_08_case_all_missed.png`](../../../results/figures/error_analysis/fig_ea_08_case_all_missed.png)
 
 ### Case 4: GRU Miss but Ridge Detected (`test2_atk_05`)
 - **Subsystem:** P1, Duration: $123\text{ seconds}$
 - **Detection Delays:** Persistence: Missed, Ridge: Detected ($12.0\text{s}$), GRU seed 42: Missed
 - **Telemetry Observation:** Ridge produced a transient spike to $1.4438$ ($3.1\%$ above its $1.4009$ threshold) at $t=12\text{s}$. GRU's recurrent hidden state absorbed the transient fluctuation, keeping the prediction error at $0.8217$ ($77.6\%$ of threshold).
-- **Figure:** [`fig_ea_09_case_gru_miss_ridge_detected.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_09_case_gru_miss_ridge_detected.png)
+- **Figure:** [`fig_ea_09_case_gru_miss_ridge_detected.png`](../../../results/figures/error_analysis/fig_ea_09_case_gru_miss_ridge_detected.png)
 
 ---
 
@@ -257,18 +257,18 @@ In strict adherence to scientific rigor, the following claims made in prior prel
 All post-test error analysis artifacts are archived in the repository:
 
 ### Metrics & Data Tables:
-- [`results/metrics/final_error_analysis_by_process.csv`](file:///home/kali/DT049/results/metrics/final_error_analysis_by_process.csv)
-- [`results/metrics/final_common_detected_delay.csv`](file:///home/kali/DT049/results/metrics/final_common_detected_delay.csv)
-- [`results/metrics/final_missed_attack_analysis.csv`](file:///home/kali/DT049/results/metrics/final_missed_attack_analysis.csv)
-- [`results/metrics/final_test_sensitivity_complete.csv`](file:///home/kali/DT049/results/metrics/final_test_sensitivity_complete.csv)
+- [`results/metrics/final_error_analysis_by_process.csv`](../../../results/metrics/final_error_analysis_by_process.csv)
+- [`results/metrics/final_common_detected_delay.csv`](../../../results/metrics/final_common_detected_delay.csv)
+- [`results/metrics/final_missed_attack_analysis.csv`](../../../results/metrics/final_missed_attack_analysis.csv)
+- [`results/metrics/final_test_sensitivity_complete.csv`](../../../results/metrics/final_test_sensitivity_complete.csv)
 
 ### Diagnostic Figures:
-- [`results/figures/error_analysis/fig_ea_01_process_recall.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_01_process_recall.png)
-- [`results/figures/error_analysis/fig_ea_02_common_delay_paired.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_02_common_delay_paired.png)
-- [`results/figures/error_analysis/fig_ea_03_event_chatter_breakdown.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_03_event_chatter_breakdown.png)
-- [`results/figures/error_analysis/fig_ea_04_false_alarm_tradeoff.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_04_false_alarm_tradeoff.png)
-- [`results/figures/error_analysis/fig_ea_05_sensitivity_curves.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_05_sensitivity_curves.png)
-- [`results/figures/error_analysis/fig_ea_06_case_all_detected.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_06_case_all_detected.png)
-- [`results/figures/error_analysis/fig_ea_07_case_gru_only.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_07_case_gru_only.png)
-- [`results/figures/error_analysis/fig_ea_08_case_all_missed.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_08_case_all_missed.png)
-- [`results/figures/error_analysis/fig_ea_09_case_gru_miss_ridge_detected.png`](file:///home/kali/DT049/results/figures/error_analysis/fig_ea_09_case_gru_miss_ridge_detected.png)
+- [`results/figures/error_analysis/fig_ea_01_process_recall.png`](../../../results/figures/error_analysis/fig_ea_01_process_recall.png)
+- [`results/figures/error_analysis/fig_ea_02_common_delay_paired.png`](../../../results/figures/error_analysis/fig_ea_02_common_delay_paired.png)
+- [`results/figures/error_analysis/fig_ea_03_event_chatter_breakdown.png`](../../../results/figures/error_analysis/fig_ea_03_event_chatter_breakdown.png)
+- [`results/figures/error_analysis/fig_ea_04_false_alarm_tradeoff.png`](../../../results/figures/error_analysis/fig_ea_04_false_alarm_tradeoff.png)
+- [`results/figures/error_analysis/fig_ea_05_sensitivity_curves.png`](../../../results/figures/error_analysis/fig_ea_05_sensitivity_curves.png)
+- [`results/figures/error_analysis/fig_ea_06_case_all_detected.png`](../../../results/figures/error_analysis/fig_ea_06_case_all_detected.png)
+- [`results/figures/error_analysis/fig_ea_07_case_gru_only.png`](../../../results/figures/error_analysis/fig_ea_07_case_gru_only.png)
+- [`results/figures/error_analysis/fig_ea_08_case_all_missed.png`](../../../results/figures/error_analysis/fig_ea_08_case_all_missed.png)
+- [`results/figures/error_analysis/fig_ea_09_case_gru_miss_ridge_detected.png`](../../../results/figures/error_analysis/fig_ea_09_case_gru_miss_ridge_detected.png)

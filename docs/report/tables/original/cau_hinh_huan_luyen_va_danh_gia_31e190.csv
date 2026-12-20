@@ -1,0 +1,12 @@
+﻿Thông số,GRU benchmark,LSTM đối chứng
+Framework / thiết bị,PyTorch / CPU,PyTorch 2.14.0+cpu / CPU
+Optimizer / learning rate,"Adam / 0,001","Adam / 0,001"
+Batch size huấn luyện,256,256
+Batch size đánh giá,Theo cấu hình benchmark,512
+Epoch tối đa / patience,50 / 5,50 / 5
+Window / stride train / stride test,30 / 5 / 1,30 / 5 / 1
+Seed,"42, 43, 44","42, 43, 44"
+Hidden / layer,64 / 1,"54 / 1, một hướng"
+Weight decay / gradient clip,Theo config GRU đã khóa,"1×10⁻⁵ / 1,0"
+Min delta,Theo config GRU đã khóa,1×10⁻⁵
+Calibration,"train3, Q99.9","train3, stride 1, Q99.9 nội suy linear"

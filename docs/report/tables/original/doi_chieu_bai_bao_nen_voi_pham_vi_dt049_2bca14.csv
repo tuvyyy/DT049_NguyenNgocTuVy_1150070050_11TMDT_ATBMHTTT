@@ -1,0 +1,6 @@
+﻿Khía cạnh,Bài báo [1],DT049
+Dữ liệu,"Testbed robot, nhiều nguồn","HAI 21.03, tín hiệu quy trình"
+Nhiệm vụ,Phân loại bốn trạng thái,Cảnh báo sai lệch dự báo
+Mô hình,DNN,"GRU, Persistence, Ridge"
+Thước đo,"Accuracy, ma trận nhầm lẫn","Event F1, FA/h, delay"
+Mục tiêu,Phân biệt loại trạng thái,Khảo sát phụ thuộc thời gian

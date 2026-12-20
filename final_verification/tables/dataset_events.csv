@@ -1,0 +1,51 @@
+﻿session_name,event_id,orig_start_idx,orig_end_idx,orig_start,orig_end,duration_seconds,attack_P1,attack_P2,attack_P3,process_set,evaluable,left_censored,effective_start,effective_start_idx,status
+test1,test1_atk_01,2111,2302,2020-07-07 15:35:11,2020-07-07 15:38:22,192,True,False,False,['P1'],True,False,2020-07-07 15:35:11,2111,evaluable
+test1,test1_atk_02,8891,8988,2020-07-07 17:28:11,2020-07-07 17:29:48,98,True,False,False,['P1'],True,False,2020-07-07 17:28:11,8891,evaluable
+test1,test1_atk_03,14351,14540,2020-07-07 18:59:11,2020-07-07 19:02:20,190,True,False,False,['P1'],True,False,2020-07-07 18:59:11,14351,evaluable
+test1,test1_atk_04,19266,19325,2020-07-07 20:21:06,2020-07-07 20:22:05,60,False,True,False,['P2'],True,False,2020-07-07 20:21:06,19266,evaluable
+test1,test1_atk_05,21801,21889,2020-07-07 21:03:21,2020-07-07 21:04:49,89,False,True,False,['P2'],True,False,2020-07-07 21:03:21,21801,evaluable
+test2,test2_atk_01,2820,2902,2020-07-09 15:47:00,2020-07-09 15:48:22,83,False,True,False,['P2'],True,False,2020-07-09 15:47:00,2820,evaluable
+test2,test2_atk_02,9480,9901,2020-07-09 17:38:00,2020-07-09 17:45:01,422,True,False,False,['P1'],True,False,2020-07-09 17:38:00,9480,evaluable
+test2,test2_atk_03,14346,14362,2020-07-09 18:59:06,2020-07-09 18:59:22,17,True,False,False,['P1'],True,False,2020-07-09 18:59:06,14346,evaluable
+test2,test2_atk_04,18600,18858,2020-07-09 20:10:00,2020-07-09 20:14:18,259,True,False,False,['P1'],True,False,2020-07-09 20:10:00,18600,evaluable
+test2,test2_atk_05,22500,22622,2020-07-09 21:15:00,2020-07-09 21:17:02,123,True,False,False,['P1'],True,False,2020-07-09 21:15:00,22500,evaluable
+test2,test2_atk_06,28920,29175,2020-07-09 23:02:00,2020-07-09 23:06:15,256,True,False,False,['P1'],True,False,2020-07-09 23:02:00,28920,evaluable
+test2,test2_atk_07,36480,36547,2020-07-10 01:08:00,2020-07-10 01:09:07,68,False,True,False,['P2'],True,False,2020-07-10 01:08:00,36480,evaluable
+test2,test2_atk_08,37981,38241,2020-07-10 01:33:01,2020-07-10 01:37:21,261,True,False,False,['P1'],True,False,2020-07-10 01:33:01,37981,evaluable
+test2,test2_atk_09,43391,43589,2020-07-10 03:03:11,2020-07-10 03:06:29,199,True,False,False,['P1'],True,False,2020-07-10 03:03:11,43391,evaluable
+test2,test2_atk_10,52140,52560,2020-07-10 05:29:00,2020-07-10 05:36:00,421,True,False,False,['P1'],True,False,2020-07-10 05:29:00,52140,evaluable
+test2,test2_atk_11,60666,60710,2020-07-10 07:51:06,2020-07-10 07:51:50,45,False,True,False,['P2'],True,False,2020-07-10 07:51:06,60666,evaluable
+test2,test2_atk_12,65581,65732,2020-07-10 09:13:01,2020-07-10 09:15:32,152,False,True,False,['P2'],True,False,2020-07-10 09:13:01,65581,evaluable
+test2,test2_atk_13,71343,71596,2020-07-10 10:49:03,2020-07-10 10:53:16,254,True,False,False,['P1'],True,False,2020-07-10 10:49:03,71343,evaluable
+test2,test2_atk_14,78671,78822,2020-07-10 12:51:11,2020-07-10 12:53:42,152,True,False,False,['P1'],True,False,2020-07-10 12:51:11,78671,evaluable
+test2,test2_atk_15,87064,87214,2020-07-10 15:11:04,2020-07-10 15:13:34,151,False,True,False,['P2'],True,False,2020-07-10 15:11:04,87064,evaluable
+test2,test2_atk_16,88806,88870,2020-07-10 15:40:06,2020-07-10 15:41:10,65,True,False,False,['P1'],True,False,2020-07-10 15:40:06,88806,evaluable
+test2,test2_atk_17,91324,91507,2020-07-10 16:22:04,2020-07-10 16:25:07,184,False,True,False,['P2'],True,False,2020-07-10 16:22:04,91324,evaluable
+test2,test2_atk_18,98473,98571,2020-07-10 18:21:13,2020-07-10 18:22:51,99,True,False,False,['P1'],True,False,2020-07-10 18:21:13,98473,evaluable
+test2,test2_atk_19,109503,109621,2020-07-10 21:25:03,2020-07-10 21:27:01,119,False,False,True,['P3'],True,False,2020-07-10 21:25:03,109503,evaluable
+test2,test2_atk_20,114963,115081,2020-07-10 22:56:03,2020-07-10 22:58:01,119,False,False,True,['P3'],True,False,2020-07-10 22:56:03,114963,evaluable
+test3,test3_atk_01,49866,49997,2020-07-13 13:51:06,2020-07-13 13:53:17,132,True,False,False,['P1'],True,False,2020-07-13 13:51:06,49866,evaluable
+test3,test3_atk_02,55260,55680,2020-07-13 15:21:00,2020-07-13 15:28:00,421,True,False,False,['P1'],True,False,2020-07-13 15:21:00,55260,evaluable
+test3,test3_atk_03,65468,65656,2020-07-13 18:11:08,2020-07-13 18:14:16,189,True,False,False,['P1'],True,False,2020-07-13 18:11:08,65468,evaluable
+test3,test3_atk_04,75182,75287,2020-07-13 20:53:02,2020-07-13 20:54:47,106,False,True,False,['P2'],True,False,2020-07-13 20:53:02,75182,evaluable
+test3,test3_atk_05,76980,77063,2020-07-13 21:23:00,2020-07-13 21:24:23,84,False,True,False,['P2'],True,False,2020-07-13 21:23:00,76980,evaluable
+test3,test3_atk_06,86111,86348,2020-07-13 23:55:11,2020-07-13 23:59:08,238,True,True,False,"['P1', 'P2']",True,False,2020-07-13 23:55:11,86111,evaluable
+test3,test3_atk_07,93062,93171,2020-07-14 01:51:02,2020-07-14 01:52:51,110,True,True,False,"['P1', 'P2']",True,False,2020-07-14 01:51:02,93062,evaluable
+test3,test3_atk_08,100381,100635,2020-07-14 03:53:01,2020-07-14 03:57:15,255,True,True,False,"['P1', 'P2']",True,False,2020-07-14 03:53:01,100381,evaluable
+test4,test4_atk_01,2583,2836,2020-07-28 12:43:03,2020-07-28 12:47:16,254,True,False,False,['P1'],True,False,2020-07-28 12:43:03,2583,evaluable
+test4,test4_atk_02,6300,6561,2020-07-28 13:45:00,2020-07-28 13:49:21,262,True,False,True,"['P1', 'P3']",True,False,2020-07-28 13:45:00,6300,evaluable
+test4,test4_atk_03,14221,14483,2020-07-28 15:57:01,2020-07-28 16:01:23,263,True,False,True,"['P1', 'P3']",True,False,2020-07-28 15:57:01,14221,evaluable
+test4,test4_atk_04,20702,20959,2020-07-28 17:45:02,2020-07-28 17:49:19,258,True,True,False,"['P1', 'P2']",True,False,2020-07-28 17:45:02,20702,evaluable
+test4,test4_atk_05,31621,31740,2020-07-28 20:47:01,2020-07-28 20:49:00,120,False,True,True,"['P2', 'P3']",True,False,2020-07-28 20:47:01,31621,evaluable
+test5,test5_atk_01,1560,1731,2020-07-30 11:16:00,2020-07-30 11:18:51,172,True,True,False,"['P1', 'P2']",True,False,2020-07-30 11:16:00,1560,evaluable
+test5,test5_atk_02,9603,9860,2020-07-30 13:30:03,2020-07-30 13:34:20,258,True,True,False,"['P1', 'P2']",True,False,2020-07-30 13:30:03,9603,evaluable
+test5,test5_atk_03,18908,19163,2020-07-30 16:05:08,2020-07-30 16:09:23,256,True,True,False,"['P1', 'P2']",True,False,2020-07-30 16:05:08,18908,evaluable
+test5,test5_atk_04,24900,25019,2020-07-30 17:45:00,2020-07-30 17:46:59,120,True,False,True,"['P1', 'P3']",True,False,2020-07-30 17:45:00,24900,evaluable
+test5,test5_atk_05,28089,28291,2020-07-30 18:38:09,2020-07-30 18:41:31,203,True,True,False,"['P1', 'P2']",True,False,2020-07-30 18:38:09,28089,evaluable
+test5,test5_atk_06,35523,35675,2020-07-30 20:42:03,2020-07-30 20:44:35,153,False,True,True,"['P2', 'P3']",True,False,2020-07-30 20:42:03,35523,evaluable
+test5,test5_atk_07,44585,44663,2020-07-30 23:13:05,2020-07-30 23:14:23,79,False,True,False,['P2'],True,False,2020-07-30 23:13:05,44585,evaluable
+test5,test5_atk_08,51906,51956,2020-07-31 01:15:06,2020-07-31 01:15:56,51,True,False,False,['P1'],True,False,2020-07-31 01:15:06,51906,evaluable
+test5,test5_atk_09,54671,54911,2020-07-31 02:01:11,2020-07-31 02:05:11,241,True,False,False,['P1'],True,False,2020-07-31 02:01:11,54671,evaluable
+test5,test5_atk_10,83041,83302,2020-07-31 09:54:01,2020-07-31 09:58:22,262,True,False,False,['P1'],True,False,2020-07-31 09:54:01,83041,evaluable
+test5,test5_atk_11,85800,85919,2020-07-31 10:40:00,2020-07-31 10:41:59,120,False,True,True,"['P2', 'P3']",True,False,2020-07-31 10:40:00,85800,evaluable
+test5,test5_atk_12,88259,88520,2020-07-31 11:20:59,2020-07-31 11:25:20,262,True,False,False,['P1'],True,False,2020-07-31 11:20:59,88259,evaluable

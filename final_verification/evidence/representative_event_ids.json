@@ -1,0 +1,48 @@
+{
+  "cases": [
+    [
+      "all_detected",
+      "test1_atk_04"
+    ],
+    [
+      "all_missed",
+      "test2_atk_06"
+    ],
+    [
+      "gru_family_only",
+      "test1_atk_02"
+    ],
+    [
+      "lstm_family_only",
+      "test2_atk_05"
+    ],
+    [
+      "ridge_yes_gru42_no",
+      "test2_atk_05"
+    ],
+    [
+      "gru42_yes_ridge_no",
+      "test1_atk_02"
+    ],
+    [
+      "high_delay",
+      "test2_atk_17"
+    ],
+    [
+      "near_threshold",
+      "test2_atk_09"
+    ]
+  ],
+  "all_gru42_missed": [
+    "test2_atk_05",
+    "test2_atk_06",
+    "test2_atk_09",
+    "test2_atk_10",
+    "test2_atk_14",
+    "test2_atk_16",
+    "test2_atk_19",
+    "test2_atk_20",
+    "test3_atk_01",
+    "test5_atk_09"
+  ]
+}

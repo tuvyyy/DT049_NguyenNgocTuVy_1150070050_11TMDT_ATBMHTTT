@@ -1,0 +1,5 @@
+﻿seed,event_id,session,duration_seconds,outcome,gru_detected,lstm_detected,gru_delay_seconds,lstm_delay_seconds,delay_delta_seconds,gru_peak_rmse,gru_threshold,lstm_peak_rmse,lstm_threshold
+42,test1_atk_02,test1,98,gru_only,True,False,84.0,,,1.1315948963165283,1.0585819482803345,1.165165901184082,1.247849941253662
+42,test2_atk_03,test2,17,gru_only,True,False,1.0,,,1.111756682395935,1.0585819482803345,1.1110222339630127,1.247849941253662
+43,test1_atk_02,test1,98,gru_only,True,False,84.0,,,1.21382737159729,1.1958686113357544,0.9151002764701844,1.1868996620178225
+44,test2_atk_19,test2,119,gru_only,True,False,57.0,,,1.1796276569366455,1.0768321752548218,0.811227023601532,1.0570541620254517

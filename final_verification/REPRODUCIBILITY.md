@@ -1,3 +1,5 @@
+> **Tài liệu lịch sử.** Để kiểm tra bản cuối kỳ, dùng [README hiện hành](../README.md). Một số lệnh bên dưới yêu cầu commit, nhật ký, thư mục làm việc hoặc môi trường cũ. Không chạy lệnh huấn luyện vào thư mục đã đóng băng. Các báo cáo liên kết là trích yếu công khai.
+
 # Tái lập hồ sơ kiểm chứng
 
 Mốc repo `full-project` là `8f2e35f9bc4b8e1683cc2d7fdb3616ec90567eca`. Giải nén gói bằng chứng theo các thư mục gốc ở một checkout riêng của mốc đó. Hai tệp Python sửa kỹ thuật nằm ở vị trí trong repo. Archive kèm score, checkpoint, calibration, test và config dùng để chạy kiểm chứng. Hai hồ sơ gốc `audit_final/` và `experiments/lstm_w30_h54/` đã được khóa trước đợt này. Muốn tái kiểm toàn bộ 284 SHA gốc, dùng bản nguyên vẹn của cả hai hồ sơ đã bàn giao và tải tám tệp HAI theo manifest.

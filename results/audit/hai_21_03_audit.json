@@ -2,9 +2,9 @@
   "audit_metadata": {
     "timestamp_utc": "2026-10-02T11:49:06.571290+00:00",
     "script": "src/audit_dataset.py",
-    "dataset_path": "/home/kali/DT049/data/source/hai_repo/hai-21.03",
+    "dataset_path": "./data/source/hai_repo/hai-21.03",
     "peak_memory_mb": 270.62,
-    "python_interpreter": "/home/kali/DT049/.venv/bin/python"
+    "python_interpreter": "./.venv/bin/python"
   },
   "schema_analysis": {
     "total_columns": 84,

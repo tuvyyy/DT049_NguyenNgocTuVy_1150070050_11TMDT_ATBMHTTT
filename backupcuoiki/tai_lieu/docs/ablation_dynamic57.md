@@ -4,7 +4,7 @@
 **Ablation Name:** Train-Dynamic Feature Score Ablation (79-feature primary score vs. 57-feature dynamic-only score)  
 **Status:** Post-Hoc Exploratory Variant (Completed)  
 **Scientific Constraint:** *This exploratory analysis was conducted after official final-test evaluation. It provides diagnostic physical insight and does NOT modify or replace the frozen primary final-test experiment (`dt049-final-test-v1`).*  
-**Repository State:** Frozen at Git Commit [`331cc07cb72b8b3f30a64bbe7af52248bd0cd9ba`](file:///home/kali/DT049)  
+**Repository State:** Frozen at Git Commit [`331cc07cb72b8b3f30a64bbe7af52248bd0cd9ba`](../../../README.md)  
 **Execution Timestamp:** 2026-10-03  
 
 ---
@@ -28,7 +28,7 @@ does detection sensitivity or false-alarm rate improve, degrade, or remain invar
 ## 2. Feature Partition & Training-Only Provenance
 
 ### 2.1 Confirmation of Training-Only Partition
-The 57/22 feature split was determined **strictly and exclusively from normal development training data** (`train1.csv.gz` and `train2.csv.gz`, 442,802 training samples) as documented in the frozen [`models/preprocessing/scaler_metadata.json`](file:///home/kali/DT049/models/preprocessing/scaler_metadata.json) (commit `6ce11fb8bcb682c10e125219d0b964f394b8a5d2`). Official test data (`test1`–`test5`) was completely sealed and never inspected during feature selection.
+The 57/22 feature split was determined **strictly and exclusively from normal development training data** (`train1.csv.gz` and `train2.csv.gz`, 442,802 training samples) as documented in the frozen [`models/preprocessing/scaler_metadata.json`](../../../models/preprocessing/scaler_metadata.json) (commit `6ce11fb8bcb682c10e125219d0b964f394b8a5d2`). Official test data (`test1`–`test5`) was completely sealed and never inspected during feature selection.
 
 ### 2.2 The 22 Excluded Training-Constant Channels
 The 22 excluded channels whose development training variance was zero are:
@@ -104,7 +104,7 @@ $$\theta_{57}^* = \kappa \cdot \theta_{79}^*$$
 
 ## 5. Comparative Evaluation Results ($Q_{99.9}$ Operating Point)
 
-From [`results/metrics/ablation_dynamic57_summary.csv`](file:///home/kali/DT049/results/metrics/ablation_dynamic57_summary.csv):
+From [`results/metrics/ablation_dynamic57_summary.csv`](../../../results/metrics/ablation_dynamic57_summary.csv):
 
 | Model ID | Configuration | Feats ($D$) | Thresh $\theta^*$ | $TP$ | $FN$ | $FP_{ev}$ | Event Prec | Event Rec | Event F1 | Normal FA (ev/h) | FP Time (s/h) | Point FPR | Med. Delay |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -123,7 +123,7 @@ From [`results/metrics/ablation_dynamic57_summary.csv`](file:///home/kali/DT049/
 
 ## 6. GRU Multi-Seed Aggregate (Seeds 42, 43, 44)
 
-From [`results/metrics/ablation_dynamic57_multiseed.csv`](file:///home/kali/DT049/results/metrics/ablation_dynamic57_multiseed.csv):
+From [`results/metrics/ablation_dynamic57_multiseed.csv`](../../../results/metrics/ablation_dynamic57_multiseed.csv):
 
 | Configuration | Features | Event Recall | Event Precision | Event F1 | Normal FA (ev/h) | FP Time (s/h) | Point FPR | Median Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -136,7 +136,7 @@ The 3-seed aggregate performance is identical to 4 decimal places across all pri
 
 ## 7. Event-Level Change Analysis
 
-From [`results/metrics/ablation_dynamic57_changed_events.csv`](file:///home/kali/DT049/results/metrics/ablation_dynamic57_changed_events.csv):
+From [`results/metrics/ablation_dynamic57_changed_events.csv`](../../../results/metrics/ablation_dynamic57_changed_events.csv):
 
 - **79 Detected $\to$ 57 Missed:** **0 attacks**
 - **79 Missed $\to$ 57 Detected:** **0 attacks**
@@ -162,13 +162,13 @@ On the official test set, some excluded channels become active (notably `P1_PCV0
 
 ## 9. Generated Artifacts
 
-- Documentation: [`docs/ablation_dynamic57.md`](file:///home/kali/DT049/docs/ablation_dynamic57.md)
+- Documentation: [`docs/ablation_dynamic57.md`](ablation_dynamic57.md)
 - Metric Tables:
-  * [`results/metrics/ablation_dynamic57_summary.csv`](file:///home/kali/DT049/results/metrics/ablation_dynamic57_summary.csv)
-  * [`results/metrics/ablation_dynamic57_multiseed.csv`](file:///home/kali/DT049/results/metrics/ablation_dynamic57_multiseed.csv)
-  * [`results/metrics/ablation_dynamic57_changed_events.csv`](file:///home/kali/DT049/results/metrics/ablation_dynamic57_changed_events.csv)
-- Figures in [`results/figures/ablation_dynamic57/`](file:///home/kali/DT049/results/figures/ablation_dynamic57/):
+  * [`results/metrics/ablation_dynamic57_summary.csv`](../../../results/metrics/ablation_dynamic57_summary.csv)
+  * [`results/metrics/ablation_dynamic57_multiseed.csv`](../../../results/metrics/ablation_dynamic57_multiseed.csv)
+  * [`results/metrics/ablation_dynamic57_changed_events.csv`](../../../results/metrics/ablation_dynamic57_changed_events.csv)
+- Figures in [`results/figures/ablation_dynamic57/`](../../../results/figures/ablation_dynamic57):
   * `fig_ab_01_primary_vs_dynamic57.png`
   * `fig_ab_02_detection_changes.png`
   * `fig_ab_03_false_alarm_tradeoff.png`
-- Execution Script: [`src/run_ablation_dynamic57.py`](file:///home/kali/DT049/src/run_ablation_dynamic57.py)
+- Execution Script: [`src/run_ablation_dynamic57.py`](../../../src/run_ablation_dynamic57.py)

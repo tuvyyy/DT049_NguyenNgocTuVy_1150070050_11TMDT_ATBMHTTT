@@ -1,4 +1,6 @@
-﻿# Đối chứng LSTM W30 H54
+> **Tài liệu lịch sử.** Để kiểm tra bản cuối kỳ, dùng [README hiện hành](../../README.md). Một số lệnh bên dưới yêu cầu commit, nhật ký, thư mục làm việc hoặc môi trường cũ. Không chạy lệnh huấn luyện vào thư mục đã đóng băng. Các báo cáo liên kết là trích yếu công khai.
+
+# Đối chứng LSTM W30 H54
 
 Thực nghiệm dùng nhánh full-project tại commit 8f2e35f9bc4b8e1683cc2d7fdb3616ec90567eca, tám CSV HAI 21.03 đã khóa và toàn bộ hồ sơ audit_final của lần kiểm toán. Mã và đầu ra LSTM nằm trong thư mục này. Các cấu hình, mô hình và benchmark tham chiếu được kiểm SHA-256 trước và sau thí nghiệm.
 
@@ -34,4 +36,3 @@ Ba threshold được khóa trước khi evaluator đọc dữ liệu test. Tệ
 - [Lịch sử và chọn epoch](tables/training_summary.csv), [ngưỡng stride 1](thresholds/threshold_summary.csv) và [manifest kiểm hash](evidence/hashes.csv).
 - [Kết quả LSTM theo phiên](tables/replay_per_session.csv), [50 event ID](tables/events_50.csv) và [phân tích loại cửa sổ trùng](tables/overlap_sensitivity.csv).
 - [Danh mục đầy đủ](evidence/file_inventory.csv) liệt kê checkpoint, score, CSV, PNG, mã và log. Lưu nguyên bản benchmark chấm đủ 401.855 target mỗi seed. Phần loại cửa sổ trùng chỉ dùng cho hậu kiểm.
-

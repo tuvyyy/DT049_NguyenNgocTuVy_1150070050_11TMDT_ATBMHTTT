@@ -1,3 +1,5 @@
+> **Tài liệu lịch sử.** Để kiểm tra bản cuối kỳ, dùng [README hiện hành](../README.md). Một số lệnh bên dưới yêu cầu commit, nhật ký, thư mục làm việc hoặc môi trường cũ. Không chạy lệnh huấn luyện vào thư mục đã đóng băng. Các báo cáo liên kết là trích yếu công khai.
+
 # Giữa kỳ: demo terminal một sự kiện GRU
 
 ## Chuẩn bị trước giờ bảo vệ

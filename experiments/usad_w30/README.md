@@ -1,3 +1,5 @@
+> **Tài liệu lịch sử.** Để kiểm tra bản cuối kỳ, dùng [README hiện hành](../../README.md). Một số lệnh bên dưới yêu cầu commit, nhật ký, thư mục làm việc hoặc môi trường cũ. Không chạy lệnh huấn luyện vào thư mục đã đóng băng. Các báo cáo liên kết là trích yếu công khai.
+
 # USAD đối chứng trên HAI 21.03
 
 Run `dt049-final-01` dùng encoder chung và hai decoder. Với cửa sổ phẳng `w`, định nghĩa `w1=D1(E(w))`, `w2=D2(E(w))` và `w3=D2(E(w1))`. Hai Adam lần lượt cập nhật encoder+D1 và encoder+D2. Ở epoch `n`, loss thứ nhất cộng sai số vòng lặp với trọng số `1−1/n`; loss thứ hai trừ sai số vòng lặp với trọng số đó. Các bước forward được tính lại sau cập nhật thứ nhất. [Bài USAD](https://doi.org/10.1145/3394486.3403392), [mã tác giả](https://github.com/manigalati/usad)

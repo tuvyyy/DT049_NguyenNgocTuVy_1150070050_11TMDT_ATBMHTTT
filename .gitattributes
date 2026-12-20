@@ -1,3 +1,4 @@
+* text=auto eol=lf
 # Archived snapshots keep their exact Git bytes on both Windows and Kali.
 /backupcuoiki/tai_lieu/** -text -whitespace
 
@@ -5,3 +6,13 @@
 /audit_final/*.py -text whitespace=cr-at-eol,-blank-at-eof
 /experiments/lstm_w30_h54/** -text whitespace=cr-at-eol,-blank-at-eof
 /experiments/usad_w30/** -text whitespace=cr-at-eol,-blank-at-eof
+
+*.pt -text
+*.joblib -text
+*.png -text
+*.npz -text
+*.npy -text
+/docs/report/** -text
+/final_verification/tables/** -text
+/final_verification/evidence/** -text
+/audit_final/tables/** -text

@@ -1,0 +1,7 @@
+﻿Ký hiệu,Diễn giải
+ICS,Industrial Control System.
+HIL,Hardware-in-the-loop.
+GRU / LSTM,Gated Recurrent Unit / Long Short-Term Memory
+MSE / RMSE,Mean Squared Error / Root Mean Squared Error
+TP / FP / FN,Phát hiện đúng / cảnh báo giả / bỏ sót
+FA/h / CI,Cảnh báo giả mỗi giờ / khoảng tin cậy

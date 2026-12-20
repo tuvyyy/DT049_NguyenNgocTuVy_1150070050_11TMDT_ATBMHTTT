@@ -1,0 +1,7 @@
+﻿session,targets,events,duplicate_rows,duplicate_targets,excluded,retained,segments
+test1,43171,5,0,0,0,43171,1
+test2,118771,20,1,1,1,118770,1
+test3,107971,8,43201,43171,43201,64770,1
+test4,39571,5,0,0,0,39571,1
+test5,92371,12,0,0,0,92371,1
+Tổng,401855,50,43202,43172,43202,358653,5

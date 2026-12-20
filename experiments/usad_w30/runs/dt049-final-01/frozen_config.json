@@ -1,0 +1,51 @@
+{
+  "development_sessions": [
+    "train1",
+    "train2"
+  ],
+  "validation_session": "train3",
+  "test_sessions": [
+    "test1",
+    "test2",
+    "test3",
+    "test4",
+    "test5"
+  ],
+  "features": 79,
+  "window": 30,
+  "train_stride": 5,
+  "validation_stride": 5,
+  "score_stride": 1,
+  "first_target_row": 30,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "batch_size": 512,
+  "hidden_sizes": [
+    96,
+    48
+  ],
+  "latent_size": 16,
+  "max_epochs": 8,
+  "patience": 3,
+  "learning_rate": 0.001,
+  "alpha": 0.5,
+  "beta": 0.5,
+  "quantile": 0.999,
+  "quantile_method": "linear",
+  "cpu_threads": 4,
+  "cpu_interop_threads": 1,
+  "cpu_affinity": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "decoder_output": "linear for frozen StandardScaler inputs",
+  "checkpoint_selection": "minimum finite mean validation reconstruction score, earliest epoch breaks ties",
+  "score": "0.5*MSE(w,D1(E(w))) + 0.5*MSE(w,D2(E(D1(E(w)))))",
+  "alignment": "causal observed window [t-29,t]; score at t; target row indices 30 onward",
+  "paper": "10.1145/3394486.3403392"
+}

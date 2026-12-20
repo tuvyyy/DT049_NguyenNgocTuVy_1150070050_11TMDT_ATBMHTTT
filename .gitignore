@@ -25,3 +25,15 @@ results/logs/
 
 # Interactive GRU runs are isolated from the official research artifacts.
 runs/gru/
+
+build/
+.env
+.env.*
+.streamlit/secrets.toml
+*.local
+.venv*/
+node_modules/
+experiments/usad_w30/runs/NEW_RUN*/
+
+final_verification/evidence/replay_cli_*.log
+final_verification/evidence/replay_cli_status.json

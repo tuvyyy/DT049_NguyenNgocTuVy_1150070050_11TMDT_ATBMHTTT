@@ -1,0 +1,16 @@
+﻿Tệp / thành phần,Vai trò
+configs/primary_gru.yaml,Cấu hình GRU benchmark đã khóa
+models/primary/gru_w30_seed42.pt,Checkpoint GRU benchmark
+results/metrics/final_test_summary.csv,Bảng kết quả GRU benchmark
+results/audit/hai_21_03_sha256.txt,Checksum dữ liệu HAI
+scripts/download_hai.py,Tải và kiểm tra dữ liệu
+DT049_replay_GRU_readonly.py,Suy luận lại và đối chiếu benchmark GRU
+demo/create_demo_run.py,Tạo run demo độc lập
+experiments/lstm_w30_h54/train_lstm.py,Mã huấn luyện LSTM
+experiments/lstm_w30_h54/lstm_model.py,Định nghĩa kiến trúc LSTM 33.505 tham số
+experiments/lstm_w30_h54/evaluate_lstm.py,"Calibration, replay và xuất đánh giá"
+experiments/lstm_w30_h54/checkpoints/lstm_seed42.pt…44.pt,Ba checkpoint LSTM được chọn
+experiments/lstm_w30_h54/history/,"History, validation history và metadata ba seed"
+experiments/lstm_w30_h54/predictions/,15 prediction archive theo seed và phiên test
+experiments/lstm_w30_h54/tables/,"Bảng 50 sự kiện, so sánh, overlap và bootstrap"
+experiments/lstm_w30_h54/evidence/,"Log test, hash, môi trường và QA summary"

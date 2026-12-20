@@ -65,8 +65,8 @@ Three candidate window lengths were evaluated on Development Training with `seed
   - $W=60 - W=30$: $+0.00345258$
 - In accordance with the protocol, $W^* = 30$ was permanently frozen and no further window searches were performed.
 
-![Window Selection](../results/figures/gru/fig_01_window_selection_rmse.png)
-![Training Curves](../results/figures/gru/fig_02_training_loss_curves.png)
+![Window Selection](../../../results/figures/gru/fig_01_window_selection_rmse.png)
+![Training Curves](../../../results/figures/gru/fig_02_training_loss_curves.png)
 
 ---
 
@@ -87,7 +87,7 @@ For the selected window $W^* = 30$, the Stage A seed 42 checkpoint was preserved
 3. **Alarm Rate Invariance**: Contiguous false-alarm event rates at Q99.9 are remarkably stable: $3.557 \pm 0.006\text{ events/hour}$ across seeds.
 4. **All Three Runs Preserved**: In accordance with project instructions, no single seed was chosen as a "winner"; all three runs constitute the multi-seed stability baseline.
 
-![Multi-Seed Stability](../results/figures/gru/fig_05_multiseed_threshold_stability.png)
+![Multi-Seed Stability](../../../results/figures/gru/fig_05_multiseed_threshold_stability.png)
 
 ---
 
@@ -122,8 +122,8 @@ The following table presents the direct side-by-side comparison across all three
 4. **Sealed Test Integrity**:
    - Comparison is based strictly on normal validation residuals and alarm morphology. **No claim of attack-detection superiority is made** because the official attack test data remains fully sealed.
 
-![Score Distributions](../results/figures/gru/fig_03_score_distribution_comparison.png)
-![Validation Timeline](../results/figures/gru/fig_04_gru_validation_timeline.png)
+![Score Distributions](../../../results/figures/gru/fig_03_score_distribution_comparison.png)
+![Validation Timeline](../../../results/figures/gru/fig_04_gru_validation_timeline.png)
 
 ---
 
@@ -162,5 +162,5 @@ All model checkpoints and metadata are permanently saved and tracked:
 | `models/primary/gru_w30_seed43.pt` | $401\text{ KB}$ | `ac4bfb705c5dd28e114d32b7a9bc654dc2acc7875180f86f06c7661780d7c75c` |
 | `models/primary/gru_w30_seed44.pt` | $401\text{ KB}$ | `34443577a9a3a91f2dbeddbb35481c9e1610f3e8d0f40fb360a67af960e3c660` |
 
-Metadata file: [`models/primary/gru_metadata.json`](file:///home/kali/DT049/models/primary/gru_metadata.json)
-Thresholds file: [`results/metrics/gru_thresholds.json`](file:///home/kali/DT049/results/metrics/gru_thresholds.json)
+Metadata file: [`models/primary/gru_metadata.json`](../../../models/primary/gru_metadata.json)
+Thresholds file: [`results/metrics/gru_thresholds.json`](../../../results/metrics/gru_thresholds.json)
